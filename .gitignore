@@ -1,0 +1,34 @@
+# Build output (BFF)
+bin/
+*.exe
+*.test
+*.out
+coverage.*
+
+# Build output (screens in web/)
+web/node_modules/
+web/dist/
+*.tsbuildinfo
+
+# Secrets: settings come from .env (copy .env.example)
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Logs and scratch
+*.log
+tmp/
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
