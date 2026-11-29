@@ -98,7 +98,7 @@ export default function AppShell({ crumb, title, subtitle, actions, showTime, ch
             {status.error && <span className="pill pill-mock">백엔드 연결 안 됨</span>}
             {status.data?.aiApiError && <span className="pill pill-mock">AI-API 연결 안 됨</span>}
             {status.data?.aiApi?.mode === 'live' && !status.data.aiApi.actions && (
-              <span className="pill" title="AI-API가 실제 프레임워크를 조회만 합니다. 배포 · 제어는 AIAPI_ACTIONS=true일 때만 나갑니다">
+              <span className="pill" title="AI-API가 실제 프레임워크를 조회만 합니다. 배포 · 제어는 AIAPI_MODE=live-write일 때만 나갑니다">
                 조회 전용
               </span>
             )}

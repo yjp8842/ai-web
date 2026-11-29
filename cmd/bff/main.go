@@ -60,7 +60,7 @@ func main() {
 		p = portal.New(w.TB(), w.AI(), cfg.Namespace, fit, &mockexec.Executor{W: w, Speed: cfg.MockSpeed}, string(cfg.Mode))
 	case config.ModeAPI:
 		// AI-API holds the framework credentials and decides whether writes
-		// go through (AIAPI_ACTIONS); the BFF runs the deployment steps.
+		// go through (AIAPI_MODE); the BFF runs the deployment steps.
 		c := aiapi.NewClient(cfg.AIAPIURL, cfg.UpstreamTimeout)
 		images, err := liveexec.LoadImages(cfg.ImagesFile)
 		if err != nil {

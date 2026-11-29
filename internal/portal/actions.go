@@ -145,7 +145,7 @@ func CreateSteps(r CreateRequest) []Step {
 // creation would still be real, so the request is refused before anything
 // starts. VM-only actions go to CB-Tumblebug and are not affected.
 func (p *Portal) refuseDryRun(ctx context.Context, what string) error {
-	// AI-API in live mode without AIAPI_ACTIONS refuses every write: say so
+	// AI-API under AIAPI_MODE=live refuses every write: say so
 	// before a task starts rather than in its first step.
 	if a, ok := p.AI.(interface {
 		ActionsEnabled(context.Context) (bool, error)

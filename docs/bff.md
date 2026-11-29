@@ -11,7 +11,7 @@
 
 | 모드 | 데이터 | 상태를 바꾸는 요청 (배포 · 기동 · 중지) |
 | --- | --- | --- |
-| `api` (기본) | AI-API(`AIAPI_URL`)가 주는 값. AI-API가 mock이면 저장해 둔 응답, live면 실데이터 | 배포 실행기(`internal/liveexec`)가 AI-API를 부름. 실제로 바뀌는지는 AI-API 설정(mock은 흉내, live는 `AIAPI_ACTIONS=true`일 때만). 꺼져 있으면 501 |
+| `api` (기본) | AI-API(`AIAPI_URL`)가 주는 값. AI-API가 mock이면 저장해 둔 응답, live면 실데이터 | 배포 실행기(`internal/liveexec`)가 AI-API를 부름. 실제로 바뀌는지는 AI-API의 `AIAPI_MODE`(mock은 흉내, live는 조회만, live-write일 때만 실제로 바뀜). 꺼져 있으면 501 |
 | `mock` | AI-API 없이 BFF 혼자, 2026-11-26 통합 VM 응답(`internal/fixtures/data`) | 메모리에서 시뮬레이션 (`internal/mockexec`) |
 
 ## 실행

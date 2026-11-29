@@ -48,7 +48,7 @@ AI-API가 mock이면 통합 VM에서 받아 둔 응답으로 화면이 채워지
 
 2. 고친 것 반영: `cd ~/ai-web && git pull && docker compose up -d --build`
 
-3. 실데이터 조회 · 실제 배포는 AI-API 쪽 설정이다(`~/ai-api/.env`의 `AIAPI_MODE=live`, 쓰기는 `AIAPI_ACTIONS=true`). AI-Web은 바꿀 것이 없다. `AIAPI_ACTIONS=true`는 실제 VM 생성 · 배포가 나가므로 시험 노드가 합의된 뒤에만 켠다.
+3. 실데이터 조회 · 실제 배포는 AI-API 쪽 설정이다(`~/ai-api/.env`의 `AIAPI_MODE`: 조회만은 `live`, 쓰기까지는 `live-write`). AI-Web은 바꿀 것이 없다. `live-write`는 실제 VM 생성 · 배포가 나가므로 시험 노드가 합의된 뒤에만 쓴다.
 
 4. 화면 보기: 보안 그룹에서 8080이 열리기 전에는 내 PC에서 터널로 본다(내 PC의 8080은 로컬 BFF와 겹칠 수 있어 18080을 쓴다).
 

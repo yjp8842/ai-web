@@ -154,7 +154,7 @@ func (s *Server) handleErr(w http.ResponseWriter, r *http.Request, err error) {
 		s.fail(w, r, http.StatusNotFound, "NOT_FOUND", "대상을 찾을 수 없습니다", nil)
 	case errors.Is(err, portal.ErrNotSupported), errors.Is(err, aiapi.ErrNotEnabled):
 		s.fail(w, r, http.StatusNotImplemented, "NOT_ENABLED",
-			"상태를 바꾸는 요청이 꺼져 있습니다 (AI-API가 live 모드이면 AIAPI_ACTIONS=true일 때만 보냄)", nil)
+			"상태를 바꾸는 요청이 꺼져 있습니다 (AI-API가 AIAPI_MODE=live-write일 때만 보냄)", nil)
 	case errors.As(err, &up):
 		s.Log.Warn("upstream", "traceId", upstream.TraceID(r.Context()), "err", err)
 		details := map[string]any{"upstream": up.Service, "operation": up.Operation}

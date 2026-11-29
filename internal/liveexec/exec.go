@@ -1,7 +1,7 @@
 // Package liveexec is the executor of the portal's buttons: it runs the
 // deployment steps by calling AI-API, the open API Facade, which reaches
 // CB-Tumblebug and AI-App. Whether the calls change real resources is
-// AI-API's setting (mock simulates; live needs AIAPI_ACTIONS=true).
+// AI-API's setting (mock simulates, live only reads, live-write writes).
 //
 // A service creation runs the steps the portal prepared (portal.CreateSteps):
 //

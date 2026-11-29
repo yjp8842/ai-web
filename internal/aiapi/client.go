@@ -53,7 +53,7 @@ type meta struct {
 	Offset *int `json:"offset"`
 }
 
-// ErrNotEnabled is AI-API refusing a write (live mode without AIAPI_ACTIONS).
+// ErrNotEnabled is AI-API refusing a write (AIAPI_MODE=live, reads only).
 var ErrNotEnabled = errors.New("ai-api: state-changing requests are off")
 
 // do sends one request and decodes the envelope's data into out. notFound
