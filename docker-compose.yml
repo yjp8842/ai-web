@@ -1,0 +1,24 @@
+# AI-Web on the integration VM:  docker compose up -d --build
+#
+# The portal screens and the BFF on one port. The BFF calls AI-API (the open
+# API Facade, ../ai-api) on the same host through host.docker.internal; AI-API
+# reaches CB-Tumblebug and AI-App. Start AI-API first. Settings come from
+# .env (git-ignored); the AI-API address below wins over it.
+name: ai-web
+
+services:
+  ai-web:
+    build: .
+    image: ai-web:local
+    container_name: ai-web
+    restart: unless-stopped
+    ports:
+      - "${AIWEB_PORT:-8080}:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      BFF_MODE: ${BFF_MODE:-api}
+      AIAPI_URL: ${AIWEB_AIAPI_URL:-http://host.docker.internal:8081}
