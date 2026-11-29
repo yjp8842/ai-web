@@ -1,0 +1,48 @@
+{
+  "id": "a6f274a8-e83b-4cf1-8390-eacd915782d5",
+  "type": "inference",
+  "status": "running",
+  "done": true,
+  "running": true,
+  "createdAt": "2026-11-17T09:41:34.944766209Z",
+  "finishedAt": "2026-11-17T09:53:10.065430033Z",
+  "elapsedSeconds": 695,
+  "count": {
+    "total": 1,
+    "inProgress": 0,
+    "running": 1,
+    "failed": 0,
+    "dryRun": 0,
+    "removed": 0
+  },
+  "nodes": [
+    {
+      "target": {
+        "kind": "node",
+        "nsId": "gpu-vm",
+        "infraId": "gpu-vm",
+        "nodeId": "gcp-us-central1-2"
+      },
+      "status": "running",
+      "done": true,
+      "phase": "done",
+      "phaseStartedAt": "2026-11-17T09:53:10.055601728Z",
+      "step": {
+        "playbook": "compose-up.yml",
+        "taskId": 2147483638,
+        "sshUser": "cb-user",
+        "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483638",
+        "status": "success",
+        "startedAt": "2026-11-17T09:45:07.640081242Z",
+        "finishedAt": "2026-11-17T09:53:03.801118134Z"
+      },
+      "stepsDone": 3,
+      "stepsTotal": 3,
+      "host": "203.0.113.22",
+      "serviceUrl": "http://203.0.113.22:8000/v1",
+      "ports": [
+        8000
+      ]
+    }
+  ]
+}

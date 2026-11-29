@@ -1,0 +1,49 @@
+{
+  "_note": "Mock-only: the three seed models AI-App ships with, taken from ai-app docs (README 12-0, etri.md 3-2, besp.md 4). Not a saved response. sizeGiB is left out where the docs give no value. verifiedAt is an approximate time from the 2026-11-17 deployments in aiapp-deployments.json, set so the mock verified filter has data.",
+  "models": [
+    {
+      "id": "qwen3-embedding-0.6b",
+      "name": "Qwen3-Embedding-0.6B",
+      "publisher": "Qwen",
+      "parameters": "0.6B",
+      "tasks": ["embedding"],
+      "inputModalities": ["text"],
+      "origin": "seed",
+      "deployable": true,
+      "artifacts": [
+        {"id": "hf-bf16", "source": "huggingface", "ref": "Qwen/Qwen3-Embedding-0.6B", "format": "hf", "precision": "BF16",
+         "runtimes": [{"runtimeId": "vllm", "verifiedAt": "2026-11-17T09:38:07Z"}], "deployable": true}
+      ]
+    },
+    {
+      "id": "qwen3-vl-8b",
+      "name": "Qwen3-VL-8B-Instruct",
+      "publisher": "Qwen",
+      "parameters": "8B",
+      "tasks": ["vision-chat"],
+      "inputModalities": ["text", "image"],
+      "contextLength": 262144,
+      "origin": "seed",
+      "deployable": true,
+      "artifacts": [
+        {"id": "ollama-gguf", "source": "ollama", "ref": "qwen3-vl:8b", "format": "gguf", "precision": "Q4_K_M", "sizeGiB": 6.2,
+         "runtimes": [{"runtimeId": "ollama", "verifiedAt": "2026-11-17T09:49:00Z"}], "deployable": true}
+      ]
+    },
+    {
+      "id": "ministral-3-8b",
+      "name": "Ministral 3 8B",
+      "publisher": "Mistral AI",
+      "parameters": "8B",
+      "tasks": ["chat"],
+      "inputModalities": ["text", "image"],
+      "contextLength": 262144,
+      "origin": "seed",
+      "deployable": true,
+      "artifacts": [
+        {"id": "hf-fp8", "source": "huggingface", "ref": "mistralai/Ministral-3-8B-Instruct-2512", "format": "hf", "precision": "FP8",
+         "runtimes": [{"runtimeId": "vllm", "args": ["--max-model-len", "32768"], "verifiedAt": "2026-11-17T09:53:10Z"}], "deployable": true}
+      ]
+    }
+  ]
+}

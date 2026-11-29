@@ -1,0 +1,61 @@
+{
+  "apps": [
+    {
+      "name": "dify",
+      "versions": [
+        {
+          "version": 1,
+          "script": "#!/usr/bin/env bash\n# Starts Dify with its official docker compose setup (api, worker, web,\n# postgres, redis, vector database, nginx and the rest), fetched at a pinned\n# release. Run it from the folder it was copied to; it needs git and docker\n# compose on the node.\n#\n# .env in this folder, which the deployment request writes, may set:\n#   DIFY_PORT       host port of the Dify web interface (default 80)\n#   VLLM_BASE_URL   OpenAI compatible model server, e.g. http://10.0.0.5:8000/v1.\n#                   Dify takes model servers in its web interface, so this is\n#                   printed at the end to be entered there. A vLLM service\n#                   also needs its API key there: the apiKey of that\n#                   inference service on GET /aiapp/endpoints. The key is not\n#                   taken here and never printed.\n#   DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN\n#                   token the agent backend and the local sandbox of Dify share.\n#                   Both refuse to start without one and Dify ships it empty,\n#                   so when neither this nor dify-src/docker/.env sets it, a\n#                   random token is generated on the node and kept in that\n#                   .env, where a redeploy finds it again. It is never printed.\nset -euo pipefail\n\nDIFY_VERSION=1.18.0\nSRC_DIR=dify-src\n\nif [ -f .env ]; then\n\tset -a\n\t# shellcheck source=/dev/null\n\t. ./.env\n\tset +a\nfi\n\nif ! command -v git >/dev/null 2>&1; then\n\techo \"git is not installed on this node\" >&2\n\texit 1\nfi\nif ! docker compose version >/dev/null 2>&1; then\n\techo \"docker compose is not available on this node\" >&2\n\texit 1\nfi\n\nif [ ! -d \"$SRC_DIR\" ]; then\n\tgit clone --depth 1 --branch \"$DIFY_VERSION\" https://github.com/langgenius/dify.git \"$SRC_DIR\"\nfi\n\ncd \"$SRC_DIR/docker\"\nif [ ! -f .env ]; then\n\tcp .env.example .env\nfi\nif [ -n \"${DIFY_PORT:-}\" ]; then\n\tsed -i \"s/^EXPOSE_NGINX_PORT=.*/EXPOSE_NGINX_PORT=${DIFY_PORT}/\" .env\nfi\n\nsandbox_token=${DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN:-}\nif [ -z \"$sandbox_token\" ]; then\n\tsandbox_token=$(sed -n 's/^DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN=//p' .env | tail -n 1)\nfi\nif [ -z \"$sandbox_token\" ]; then\n\tsandbox_token=$(openssl rand -hex 32 2>/dev/null || head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \\n')\nfi\nif grep -q '^DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN=' .env; then\n\tescaped=$(printf '%s' \"$sandbox_token\" | sed 's/[\\\\|&]/\\\\&/g')\n\tsed -i \"s|^DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN=.*|DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN=${escaped}|\" .env\nelse\n\tprintf 'DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN=%s\\n' \"$sandbox_token\" >>.env\nfi\nunset sandbox_token escaped\n\ndocker compose up -d\ndocker compose ps\n\necho \"Dify ${DIFY_VERSION} listens on port ${DIFY_PORT:-80} of this node; open /install there to create the admin account.\"\nif [ -n \"${VLLM_BASE_URL:-}\" ]; then\n\techo \"Add the model server in Settings > Model Provider > OpenAI-API-compatible with API endpoint URL ${VLLM_BASE_URL}\"\n\techo \"and, for a vLLM service, API Key: the apiKey of that inference service on GET /aiapp/endpoints.\"\nfi\n",
+          "files": [],
+          "ports": [
+            80
+          ],
+          "createdAt": "2026-11-17T09:30:26Z"
+        }
+      ]
+    },
+    {
+      "name": "langflow",
+      "versions": [
+        {
+          "version": 1,
+          "script": "#!/usr/bin/env bash\n# Starts Langflow from docker-compose.yml in this folder. Run it from this\n# folder; .env here must set LANGFLOW_SUPERUSER_PASSWORD and may set\n# LANGFLOW_SUPERUSER, MODEL_BASE_URL, MODEL_API_KEY,\n# LANGFLOW_SSRF_ALLOWED_HOSTS and LANGFLOW_PORT.\n#\n# MODEL_BASE_URL (an OpenAI compatible model server, e.g.\n# http://203.0.113.7:8000/v1) is stored in Langflow as the Generic global\n# variable MODEL_BASE_URL once Langflow answers, so that the OpenAI\n# component's \"OpenAI API Base\" field can select it. Its host is allowed for\n# plain http unless LANGFLOW_SSRF_ALLOWED_HOSTS is given. MODEL_API_KEY (the\n# apiKey of a vLLM service on GET /aiapp/endpoints) is stored as the\n# Credential global variable MODEL_API_KEY, for the \"OpenAI API Key\" field.\n# Needs python3 on the node for the API calls; the password and the key are\n# passed through the environment and never printed.\nset -euo pipefail\n\nif [ -f .env ]; then\n\tset -a\n\t# shellcheck source=/dev/null\n\t. ./.env\n\tset +a\nfi\n\nif [ -z \"${LANGFLOW_SUPERUSER_PASSWORD:-}\" ]; then\n\techo \"LANGFLOW_SUPERUSER_PASSWORD is not set: give it in the deployment env\" >&2\n\texit 1\nfi\n\nif ! docker compose version >/dev/null 2>&1; then\n\techo \"docker compose is not available on this node\" >&2\n\texit 1\nfi\n\nif [ -n \"${MODEL_BASE_URL:-}\" ] && [ -z \"${LANGFLOW_SSRF_ALLOWED_HOSTS:-}\" ]; then\n\tLANGFLOW_SSRF_ALLOWED_HOSTS=$(printf '%s' \"$MODEL_BASE_URL\" | sed -E 's#^[A-Za-z]+://##; s#[/:].*$##')\n\texport LANGFLOW_SSRF_ALLOWED_HOSTS\nfi\n\ndocker compose up -d\ndocker compose ps\n\nif [ -n \"${MODEL_BASE_URL:-}\" ] || [ -n \"${MODEL_API_KEY:-}\" ]; then\n\tif ! command -v python3 >/dev/null 2>&1; then\n\t\techo \"python3 is not installed on this node: set MODEL_BASE_URL and MODEL_API_KEY in Langflow by hand\" >&2\n\t\texit 1\n\tfi\n\tLANGFLOW_URL=\"http://127.0.0.1:${LANGFLOW_PORT:-7860}\" python3 - <<'PY'\n\"\"\"Stores MODEL_BASE_URL in Langflow as a Generic global variable and\nMODEL_API_KEY as a Credential one.\"\"\"\nimport json, os, sys, time, urllib.error, urllib.parse, urllib.request\n\nbase = os.environ[\"LANGFLOW_URL\"]\n\n\ndef call(method, path, body=None, token=None, form=False):\n    headers = {}\n    data = None\n    if token:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        if form:\n            data = urllib.parse.urlencode(body).encode()\n            headers[\"Content-Type\"] = \"application/x-www-form-urlencoded\"\n        else:\n            data = json.dumps(body).encode()\n            headers[\"Content-Type\"] = \"application/json\"\n    req = urllib.request.Request(base + path, data=data, method=method, headers=headers)\n    with urllib.request.urlopen(req, timeout=30) as resp:\n        raw = resp.read()\n        return json.loads(raw) if raw else None\n\n\n# Langflow takes a while to migrate its database on the first start.\nfor _ in range(60):\n    try:\n        call(\"GET\", \"/health\")\n        break\n    except (urllib.error.URLError, ConnectionError, OSError):\n        time.sleep(5)\nelse:\n    sys.exit(\"Langflow did not answer on /health within 5 minutes\")\n\n# The form fields of /api/v1/login, filled from the deployment env.\nlogin = dict(zip((\"username\", \"password\"),\n                 (os.environ.get(\"LANGFLOW_SUPERUSER\") or \"admin\", os.environ[\"LANGFLOW_SUPERUSER_PASSWORD\"])))\ntoken = None\nfor _ in range(12):\n    try:\n        token = call(\"POST\", \"/api/v1/login\", login, form=True)[\"access_token\"]\n        break\n    except urllib.error.HTTPError as err:\n        if err.code in (401, 403):\n            sys.exit(\"Langflow refused the admin login: check LANGFLOW_SUPERUSER_PASSWORD\")\n        time.sleep(5)\nif not token:\n    sys.exit(\"Langflow login did not succeed\")\n\n\n\ndef store(name, kind):\n    \"\"\"Creates or updates the global variable name, of type kind, from the env.\"\"\"\n    value = os.environ.get(name)\n    if not value:\n        return\n    for var in call(\"GET\", \"/api/v1/variables/\", token=token) or []:\n        if var.get(\"name\") == name:\n            if var.get(\"type\") == kind:\n                call(\"PATCH\", \"/api/v1/variables/\" + var[\"id\"],\n                     {\"id\": var[\"id\"], \"name\": name, \"value\": value, \"type\": kind}, token=token)\n                print(\"updated the Langflow global variable \" + name)\n                return\n            # An earlier version passed MODEL_BASE_URL through the environment, which made it a Credential.\n            call(\"DELETE\", \"/api/v1/variables/\" + var[\"id\"], token=token)\n    call(\"POST\", \"/api/v1/variables/\",\n         {\"name\": name, \"value\": value, \"type\": kind, \"default_fields\": []}, token=token)\n    print(\"created the Langflow global variable \" + name)\n\n\nstore(\"MODEL_BASE_URL\", \"Generic\")\nstore(\"MODEL_API_KEY\", \"Credential\")\nPY\nfi\n\necho \"Langflow listens on port ${LANGFLOW_PORT:-7860} of this node.\"\nif [ -n \"${MODEL_BASE_URL:-}\" ]; then\n\techo \"Pick the global variable MODEL_BASE_URL in the OpenAI API Base field of an OpenAI model component.\"\nfi\nif [ -n \"${MODEL_API_KEY:-}\" ]; then\n\techo \"Pick the global variable MODEL_API_KEY in the OpenAI API Key field of that component.\"\nfi\n",
+          "files": [
+            {
+              "name": "docker-compose.yml",
+              "sizeBytes": 1903,
+              "sha256": "7f522c06e4df86e13af3075a027d02f762f28d5f671803b0229fb2c4a4daac32"
+            }
+          ],
+          "ports": [
+            7860
+          ],
+          "createdAt": "2026-11-17T09:30:26Z"
+        }
+      ]
+    },
+    {
+      "name": "open-webui",
+      "versions": [
+        {
+          "version": 1,
+          "script": "#!/usr/bin/env bash\n# Starts Open WebUI from docker-compose.yml in this folder. Run it from this\n# folder; .env here must set OLLAMA_BASE_URL.\nset -euo pipefail\n\nif [ -f .env ]; then\n\tset -a\n\t# shellcheck source=/dev/null\n\t. ./.env\n\tset +a\nfi\n\nif ! docker compose version >/dev/null 2>&1; then\n\techo \"docker compose is not available on this node\" >&2\n\texit 1\nfi\n\ndocker compose up -d\ndocker compose ps\necho \"Open WebUI listens on port ${OPEN_WEBUI_PORT:-3000} of this node.\"\n",
+          "files": [
+            {
+              "name": "docker-compose.yml",
+              "sizeBytes": 756,
+              "sha256": "97a97b6d3b1a52327939e1b512296761a2290816eda93146080409e204541f42"
+            }
+          ],
+          "ports": [
+            3000
+          ],
+          "createdAt": "2026-11-17T09:30:26Z"
+        }
+      ]
+    }
+  ],
+  "total": 3,
+  "limit": 100,
+  "offset": 0
+}

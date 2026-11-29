@@ -1,0 +1,59 @@
+{
+  "dryRun": false,
+  "openPorts": true,
+  "semaphore": {
+    "url": "http://semaphore:3000",
+    "reachable": true,
+    "latencyMs": 0,
+    "version": "v2.12.17-5767d93-1741607759",
+    "message": "ready; 1 of 5 playbook templates do not exist yet, the first deployment that runs each creates it",
+    "configured": true,
+    "authenticated": true,
+    "project": "aiapp",
+    "projectId": 1,
+    "templates": [
+      {
+        "name": "aiapp-install-gpu-driver",
+        "playbook": "install-gpu-driver.yml",
+        "exists": true,
+        "id": 1
+      },
+      {
+        "name": "aiapp-install-docker",
+        "playbook": "install-docker.yml",
+        "exists": true,
+        "id": 2
+      },
+      {
+        "name": "aiapp-compose-up",
+        "playbook": "compose-up.yml",
+        "exists": true,
+        "id": 3
+      },
+      {
+        "name": "aiapp-copy-and-run",
+        "playbook": "copy-and-run.yml",
+        "exists": true,
+        "id": 4
+      },
+      {
+        "name": "aiapp-compose-down",
+        "playbook": "compose-down.yml",
+        "exists": false
+      }
+    ],
+    "uiUrl": "http://127.0.0.1:3001"
+  },
+  "tumblebug": {
+    "url": "http://host.docker.internal:1323/tumblebug",
+    "reachable": true,
+    "latencyMs": 0,
+    "message": "CB-Tumblebug is ready and initialized"
+  },
+  "stage": {
+    "path": "/var/lib/aiapp/stage",
+    "writable": true,
+    "message": "writable"
+  },
+  "checkedAt": "2026-11-26T06:44:13.666810346Z"
+}

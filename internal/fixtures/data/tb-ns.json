@@ -1,0 +1,1 @@
+{"ns":[{"resourceType":"","id":"default","name":"default","description":"Default Namespace"},{"resourceType":"","id":"gpu-vm","name":"gpu-vm","description":"GPU VMs managed by gpu-vm.sh"},{"resourceType":"","id":"system","name":"system","description":"Namespace for common resources"}]}

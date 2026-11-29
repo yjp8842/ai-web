@@ -1,0 +1,24 @@
+{
+  "runtimes": [
+    {
+      "id": "ollama",
+      "image": "ollama/ollama:0.40.13",
+      "formats": [
+        "gguf"
+      ],
+      "port": 11434,
+      "healthPath": "/",
+      "apiBasePath": "/v1"
+    },
+    {
+      "id": "vllm",
+      "image": "vllm/vllm-openai:v0.32.0",
+      "formats": [
+        "hf"
+      ],
+      "port": 8000,
+      "healthPath": "/health",
+      "apiBasePath": "/v1"
+    }
+  ]
+}

@@ -1,0 +1,1724 @@
+{
+  "models": [
+    {
+      "id": "hf-autotrust--autotrust-decider-pro-vision-27b",
+      "name": "AutoTrust-Decider-Pro-Vision-27B",
+      "family": "qwen3_5",
+      "publisher": "autotrust",
+      "parameters": "27.8B",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "27.8B",
+          "sizeGiB": 52.2,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-22T09:27:49.871314912Z",
+      "stale": true,
+      "deployable": true
+    },
+    {
+      "id": "hf-baai--bge-base-en",
+      "name": "bge-base-en",
+      "family": "bert",
+      "publisher": "BAAI",
+      "parameters": "109.5M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "BAAI/bge-base-en",
+          "format": "hf",
+          "precision": "F32",
+          "parameters": "109.5M",
+          "sizeGiB": 0.4,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-baai--bge-base-en-v1.5",
+      "name": "bge-base-en-v1.5",
+      "family": "bert",
+      "publisher": "BAAI",
+      "parameters": "109.5M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "BAAI/bge-base-en-v1.5",
+          "format": "hf",
+          "precision": "F32",
+          "parameters": "109.5M",
+          "sizeGiB": 0.4,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-baai--bge-large-en",
+      "name": "bge-large-en",
+      "family": "bert",
+      "publisher": "BAAI",
+      "parameters": "335.1M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "BAAI/bge-large-en",
+          "format": "hf",
+          "precision": "F32",
+          "parameters": "335.1M",
+          "sizeGiB": 1.2,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-baai--bge-large-en-v1.5",
+      "name": "bge-large-en-v1.5",
+      "family": "bert",
+      "publisher": "BAAI",
+      "parameters": "335.1M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "BAAI/bge-large-en-v1.5",
+          "format": "hf",
+          "precision": "F32",
+          "parameters": "335.1M",
+          "sizeGiB": 1.2,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-baai--bge-reranker-large",
+      "name": "bge-reranker-large",
+      "family": "xlm-roberta",
+      "publisher": "BAAI",
+      "parameters": "559.9M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "BAAI/bge-reranker-large",
+          "format": "hf",
+          "precision": "F32",
+          "parameters": "559.9M",
+          "sizeGiB": 2.1,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-baai--bge-small-en",
+      "name": "bge-small-en",
+      "family": "bert",
+      "publisher": "BAAI",
+      "parameters": "33.4M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "BAAI/bge-small-en",
+          "format": "hf",
+          "precision": "F32",
+          "parameters": "33.4M",
+          "sizeGiB": 0.1,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-baai--bge-small-en-v1.5",
+      "name": "bge-small-en-v1.5",
+      "family": "bert",
+      "publisher": "BAAI",
+      "parameters": "33.4M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "BAAI/bge-small-en-v1.5",
+          "format": "hf",
+          "precision": "F32",
+          "parameters": "33.4M",
+          "sizeGiB": 0.1,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-baai--bge-small-zh-v1.5",
+      "name": "bge-small-zh-v1.5",
+      "family": "bert",
+      "publisher": "BAAI",
+      "parameters": "24M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "BAAI/bge-small-zh-v1.5",
+          "format": "hf",
+          "precision": "F32",
+          "parameters": "24M",
+          "sizeGiB": 0.1,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-baidu--unlimited-ocr",
+      "name": "Unlimited-OCR",
+      "family": "unlimited_ocr",
+      "publisher": "baidu",
+      "parameters": "3.3B",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "baidu/Unlimited-OCR",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "3.3B",
+          "sizeGiB": 12.4,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-bigscience--bloomz-560m",
+      "name": "bloomz-560m",
+      "family": "bloom",
+      "publisher": "bigscience",
+      "parameters": "559.2M",
+      "tasks": [
+        "chat"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "bigscience-bloom-rail-1.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "bigscience/bloomz-560m",
+          "format": "hf",
+          "precision": "F16",
+          "parameters": "559.2M",
+          "sizeGiB": 1,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-cambridgeltl--sapbert-from-pubmedbert-fulltext",
+      "name": "SapBERT-from-PubMedBERT-fulltext",
+      "family": "bert",
+      "publisher": "cambridgeltl",
+      "parameters": "109.5M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "cambridgeltl/SapBERT-from-PubMedBERT-fulltext",
+          "format": "hf",
+          "precision": "F32",
+          "parameters": "109.5M",
+          "sizeGiB": 0.4,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-cambridgeltl--sapbert-umls-2020ab-all-lang-from-xlmr",
+      "name": "SapBERT-UMLS-2020AB-all-lang-from-XLMR",
+      "family": "xlm-roberta",
+      "publisher": "cambridgeltl",
+      "parameters": "278M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "cambridgeltl/SapBERT-UMLS-2020AB-all-lang-from-XLMR",
+          "format": "hf",
+          "precision": "F32",
+          "parameters": "278M",
+          "sizeGiB": 1,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-cyankiwi--gemma-4-26b-a4b-it-awq-4bit",
+      "name": "gemma-4-26B-A4B-it-AWQ-4bit",
+      "family": "gemma4",
+      "publisher": "cyankiwi",
+      "parameters": "25.8B",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit",
+          "format": "hf",
+          "precision": "I32",
+          "parameters": "25.8B",
+          "sizeGiB": 16,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-cyankiwi--qwen3.8-27b-awq-int4",
+      "name": "Qwen3.8-27B-AWQ-INT4",
+      "family": "qwen3_5",
+      "publisher": "cyankiwi",
+      "parameters": "27.8B",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "cyankiwi/Qwen3.8-27B-AWQ-INT4",
+          "format": "hf",
+          "precision": "I32",
+          "parameters": "27.8B",
+          "sizeGiB": 19.6,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-datalab-to--chandra-ocr-2",
+      "name": "chandra-ocr-2",
+      "family": "qwen3_5",
+      "publisher": "datalab-to",
+      "parameters": "5.3B",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "openrail",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "datalab-to/chandra-ocr-2",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "5.3B",
+          "sizeGiB": 9.9,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-datalab-to--surya-ocr-2",
+      "name": "surya-ocr-2",
+      "family": "qwen3_5",
+      "publisher": "datalab-to",
+      "parameters": "686.2M",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "openrail",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "datalab-to/surya-ocr-2",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "686.2M",
+          "sizeGiB": 1.3,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-18T09:27:12.374583968Z",
+      "stale": true,
+      "deployable": true
+    },
+    {
+      "id": "hf-deepseek-ai--deepseek-ocr",
+      "name": "DeepSeek-OCR",
+      "family": "deepseek_vl_v2",
+      "publisher": "deepseek-ai",
+      "parameters": "3.3B",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "deepseek-ai/DeepSeek-OCR",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "3.3B",
+          "sizeGiB": 6.2,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-deepseek-ai--deepseek-r1",
+      "name": "DeepSeek-R1",
+      "family": "deepseek_v3",
+      "publisher": "deepseek-ai",
+      "parameters": "684.5B",
+      "tasks": [
+        "chat"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "deepseek-ai/DeepSeek-R1",
+          "format": "hf",
+          "precision": "F8_E4M3",
+          "parameters": "684.5B",
+          "sizeGiB": 641.3,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-deepseek-ai--deepseek-v3",
+      "name": "DeepSeek-V3",
+      "family": "deepseek_v3",
+      "publisher": "deepseek-ai",
+      "parameters": "684.5B",
+      "tasks": [
+        "chat"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "deepseek-ai/DeepSeek-V3",
+          "format": "hf",
+          "precision": "F8_E4M3",
+          "parameters": "684.5B",
+          "sizeGiB": 641.3,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-deepseek-ai--deepseek-v3.2",
+      "name": "DeepSeek-V3.2",
+      "family": "deepseek_v32",
+      "publisher": "deepseek-ai",
+      "parameters": "685.4B",
+      "tasks": [
+        "chat"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "deepseek-ai/DeepSeek-V3.2",
+          "format": "hf",
+          "precision": "F8_E4M3",
+          "parameters": "685.4B",
+          "sizeGiB": 642.1,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-deepseek-ai--deepseek-v4-flash",
+      "name": "DeepSeek-V4-Flash",
+      "family": "deepseek_v4",
+      "publisher": "deepseek-ai",
+      "parameters": "290.9B",
+      "tasks": [
+        "chat"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "deepseek-ai/DeepSeek-V4-Flash",
+          "format": "hf",
+          "precision": "I8",
+          "parameters": "290.9B",
+          "sizeGiB": 148.7,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-deepseek-ai--deepseek-v4-flash-0731",
+      "name": "DeepSeek-V4-Flash-0731",
+      "family": "deepseek_v4",
+      "publisher": "deepseek-ai",
+      "parameters": "304.2B",
+      "tasks": [
+        "chat"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "format": "hf",
+          "precision": "I8",
+          "parameters": "304.2B",
+          "sizeGiB": 155.4,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-deepseek-ai--deepseek-v4.1-flash",
+      "name": "DeepSeek-V4.1-Flash",
+      "family": "deepseek_v41",
+      "publisher": "deepseek-ai",
+      "parameters": "763.2B",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "format": "hf",
+          "precision": "I8",
+          "parameters": "763.2B",
+          "sizeGiB": 475.3,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-distilbert--distilgpt2",
+      "name": "distilgpt2",
+      "family": "gpt2",
+      "publisher": "distilbert",
+      "parameters": "88.2M",
+      "tasks": [
+        "chat"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "distilbert/distilgpt2",
+          "format": "hf",
+          "precision": "F32",
+          "parameters": "88.2M",
+          "sizeGiB": 0.3,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-dphn--dolphin-2.9.1-yi-1.5-34b",
+      "name": "dolphin-2.9.1-yi-1.5-34b",
+      "family": "llama",
+      "publisher": "dphn",
+      "parameters": "34.4B",
+      "tasks": [
+        "chat"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "dphn/dolphin-2.9.1-yi-1.5-34b",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "34.4B",
+          "sizeGiB": 64.1,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-eleutherai--pythia-160m",
+      "name": "pythia-160m",
+      "family": "gpt_neox",
+      "publisher": "EleutherAI",
+      "parameters": "212.7M",
+      "tasks": [
+        "chat"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "EleutherAI/pythia-160m",
+          "format": "hf",
+          "precision": "F16",
+          "parameters": "212.7M",
+          "sizeGiB": 0.3,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-farbodtavakkoli--otel-2.0-decision-26b-a4b-4bit",
+      "name": "OTel-2.0-Decision-26B-A4B-4bit",
+      "family": "gemma4",
+      "publisher": "farbodtavakkoli",
+      "parameters": "25.8B",
+      "tasks": [
+        "chat"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "farbodtavakkoli/OTel-2.0-Decision-26B-A4B-4bit",
+          "format": "hf",
+          "precision": "I32",
+          "parameters": "25.8B",
+          "sizeGiB": 16,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-farbodtavakkoli--otel-2.0-llm-31b-it",
+      "name": "OTel-2.0-LLM-31B-IT",
+      "family": "gemma4",
+      "publisher": "farbodtavakkoli",
+      "parameters": "31.3B",
+      "tasks": [
+        "chat"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "farbodtavakkoli/OTel-2.0-LLM-31B-IT",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "31.3B",
+          "sizeGiB": 118.1,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-farbodtavakkoli--otel-2.0-llm-31b-it-qlora",
+      "name": "OTel-2.0-LLM-31B-IT-QLoRA",
+      "family": "gemma4",
+      "publisher": "farbodtavakkoli",
+      "parameters": "31.3B",
+      "tasks": [
+        "chat"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "farbodtavakkoli/OTel-2.0-LLM-31B-IT-QLoRA",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "31.3B",
+          "sizeGiB": 58.3,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-gaunernst--gemma-3-27b-it-int4-awq",
+      "name": "gemma-3-27b-it-int4-awq",
+      "family": "gemma3",
+      "publisher": "gaunernst",
+      "parameters": "27.4B",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "gemma",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "gaunernst/gemma-3-27b-it-int4-awq",
+          "format": "hf",
+          "precision": "I32",
+          "parameters": "27.4B",
+          "sizeGiB": 17.2,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-google--embeddinggemma-2",
+      "name": "embeddinggemma-2",
+      "family": "embedding_gemma2",
+      "publisher": "google",
+      "parameters": "744.4M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "google/embeddinggemma-2",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "744.4M",
+          "sizeGiB": 1.4,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-google--gemma-3-4b-it",
+      "name": "gemma-3-4b-it",
+      "family": "gemma3",
+      "publisher": "google",
+      "parameters": "4.3B",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "gemma",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "google/gemma-3-4b-it",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "4.3B",
+          "sizeGiB": 8,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-google--gemma-4-26b-a4b-it",
+      "name": "gemma-4-26B-A4B-it",
+      "family": "gemma4",
+      "publisher": "google",
+      "parameters": "25.8B",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "google/gemma-4-26B-A4B-it",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "25.8B",
+          "sizeGiB": 48.1,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-google--gemma-4-31b-it",
+      "name": "gemma-4-31B-it",
+      "family": "gemma4",
+      "publisher": "google",
+      "parameters": "31.3B",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "google/gemma-4-31B-it",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "31.3B",
+          "sizeGiB": 58.3,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-hugging-quants--gemma-2-9b-it-awq-int4",
+      "name": "gemma-2-9b-it-AWQ-INT4",
+      "family": "gemma2",
+      "publisher": "hugging-quants",
+      "parameters": "9.2B",
+      "tasks": [
+        "chat"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "gemma",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "hugging-quants/gemma-2-9b-it-AWQ-INT4",
+          "format": "hf",
+          "precision": "I32",
+          "parameters": "9.2B",
+          "sizeGiB": 5.7,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-huggingfacetb--smollm2-135m",
+      "name": "SmolLM2-135M",
+      "family": "llama",
+      "publisher": "HuggingFaceTB",
+      "parameters": "134.5M",
+      "tasks": [
+        "chat"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "HuggingFaceTB/SmolLM2-135M",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "134.5M",
+          "sizeGiB": 0.3,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-huggingfacetb--smollm2-135m-instruct",
+      "name": "SmolLM2-135M-Instruct",
+      "family": "llama",
+      "publisher": "HuggingFaceTB",
+      "parameters": "134.5M",
+      "tasks": [
+        "chat"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "HuggingFaceTB/SmolLM2-135M-Instruct",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "134.5M",
+          "sizeGiB": 0.3,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-huggingfacetb--smolvlm2-500m-video-instruct",
+      "name": "SmolVLM2-500M-Video-Instruct",
+      "family": "smolvlm",
+      "publisher": "HuggingFaceTB",
+      "parameters": "507.5M",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+          "format": "hf",
+          "precision": "F32",
+          "parameters": "507.5M",
+          "sizeGiB": 1.9,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-ibm-granite--granite-embedding-97m-multilingual-r2",
+      "name": "granite-embedding-97m-multilingual-r2",
+      "family": "modernbert",
+      "publisher": "ibm-granite",
+      "parameters": "97.4M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "ibm-granite/granite-embedding-97m-multilingual-r2",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "97.4M",
+          "sizeGiB": 0.2,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-ibm-granite--granite-embedding-small-english-r2",
+      "name": "granite-embedding-small-english-r2",
+      "family": "modernbert",
+      "publisher": "ibm-granite",
+      "parameters": "47.7M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "ibm-granite/granite-embedding-small-english-r2",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "47.7M",
+          "sizeGiB": 0.1,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-infomaniak-ai--vllm-translategemma-4b-it",
+      "name": "vllm-translategemma-4b-it",
+      "family": "gemma3",
+      "publisher": "Infomaniak-AI",
+      "parameters": "5B",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "gemma",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "Infomaniak-AI/vllm-translategemma-4b-it",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "5B",
+          "sizeGiB": 8,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-intfloat--multilingual-e5-large",
+      "name": "multilingual-e5-large",
+      "family": "xlm-roberta",
+      "publisher": "intfloat",
+      "parameters": "559.9M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "intfloat/multilingual-e5-large",
+          "format": "hf",
+          "precision": "F32",
+          "parameters": "559.9M",
+          "sizeGiB": 2.1,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-intfloat--multilingual-e5-large-instruct",
+      "name": "multilingual-e5-large-instruct",
+      "family": "xlm-roberta",
+      "publisher": "intfloat",
+      "parameters": "559.9M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "mit",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "intfloat/multilingual-e5-large-instruct",
+          "format": "hf",
+          "precision": "F16",
+          "parameters": "559.9M",
+          "sizeGiB": 1,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-jinaai--jina-embeddings-v3",
+      "name": "jina-embeddings-v3",
+      "publisher": "jinaai",
+      "parameters": "572.3M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "cc-by-nc-4.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "jinaai/jina-embeddings-v3",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "572.3M",
+          "sizeGiB": 1.1,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-jinaai--jina-embeddings-v5-text-nano",
+      "name": "jina-embeddings-v5-text-nano",
+      "family": "jina_embeddings_v5",
+      "publisher": "jinaai",
+      "parameters": "211.8M",
+      "tasks": [
+        "embedding"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "cc-by-nc-4.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "jinaai/jina-embeddings-v5-text-nano",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "211.8M",
+          "sizeGiB": 0.4,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-lightonai--lightonocr-2-1b",
+      "name": "LightOnOCR-2-1B",
+      "family": "mistral3",
+      "publisher": "lightonai",
+      "parameters": "1B",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "lightonai/LightOnOCR-2-1B",
+          "format": "hf",
+          "precision": "BF16",
+          "parameters": "1B",
+          "sizeGiB": 1.9,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-19T09:27:21.806862891Z",
+      "stale": true,
+      "deployable": true
+    },
+    {
+      "id": "hf-llamafactory--tiny-random-llama-3",
+      "name": "tiny-random-Llama-3",
+      "family": "llama",
+      "publisher": "llamafactory",
+      "parameters": "4.1M",
+      "tasks": [
+        "chat"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "llamafactory/tiny-random-Llama-3",
+          "format": "hf",
+          "precision": "F16",
+          "parameters": "4.1M",
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-lmstudio-community--qwen3.5-9b-mlx-4bit",
+      "name": "Qwen3.5-9B-MLX-4bit",
+      "family": "qwen3_5",
+      "publisher": "lmstudio-community",
+      "parameters": "9.4B",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "lmstudio-community/Qwen3.5-9B-MLX-4bit",
+          "format": "hf",
+          "precision": "U32",
+          "parameters": "9.4B",
+          "sizeGiB": 5.5,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-25T09:28:20.373716629Z",
+      "deployable": true
+    },
+    {
+      "id": "hf-lmstudio-community--qwen3.5-9b-mlx-8bit",
+      "name": "Qwen3.5-9B-MLX-8bit",
+      "family": "qwen3_5",
+      "publisher": "lmstudio-community",
+      "parameters": "9.4B",
+      "tasks": [
+        "vision-chat"
+      ],
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "license": "apache-2.0",
+      "artifacts": [
+        {
+          "id": "hf",
+          "source": "huggingface",
+          "ref": "lmstudio-community/Qwen3.5-9B-MLX-8bit",
+          "format": "hf",
+          "precision": "U32",
+          "parameters": "9.4B",
+          "sizeGiB": 9.7,
+          "runtimes": [
+            {
+              "runtimeId": "vllm"
+            }
+          ],
+          "deployable": true
+        }
+      ],
+      "origin": "huggingface",
+      "syncedAt": "2026-11-23T09:28:00.21362371Z",
+      "stale": true,
+      "deployable": true
+    }
+  ],
+  "total": 280,
+  "limit": 50,
+  "offset": 0
+}

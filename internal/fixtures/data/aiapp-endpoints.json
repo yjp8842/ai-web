@@ -1,0 +1,210 @@
+{
+  "endpoints": [
+    {
+      "nsId": "gpu-vm",
+      "infraId": "gpu-vm",
+      "nodeId": "aws-2",
+      "csp": "aws",
+      "region": "us-east-1",
+      "zone": "us-east-1a",
+      "nodeStatus": "Running",
+      "available": true,
+      "host": "203.0.113.12",
+      "type": "app",
+      "workKey": "app-dify",
+      "deploymentId": "d7f87c47-e69c-4c97-b6a3-d0f3b6905086",
+      "deployedAt": "2026-11-17T15:00:49.986310664Z",
+      "name": "dify",
+      "version": 1,
+      "urls": [
+        {
+          "port": 80,
+          "url": "http://203.0.113.12:80"
+        }
+      ],
+      "ports": [
+        80
+      ],
+      "portsOpened": true,
+      "openedPorts": [
+        {
+          "securityGroupId": "gpu-vm-aws",
+          "port": 80,
+          "protocol": "TCP",
+          "result": "added"
+        }
+      ]
+    },
+    {
+      "nsId": "gpu-vm",
+      "infraId": "gpu-vm",
+      "nodeId": "aws-2",
+      "csp": "aws",
+      "region": "us-east-1",
+      "zone": "us-east-1a",
+      "nodeStatus": "Running",
+      "available": true,
+      "host": "203.0.113.12",
+      "type": "inference",
+      "workKey": "ms-vllm",
+      "deploymentId": "0eb3998a-991e-489d-97f0-bedb58b43f9f",
+      "deployedAt": "2026-11-17T09:38:07.63795744Z",
+      "runtimeId": "vllm",
+      "modelId": "qwen3-embedding-0.6b",
+      "artifactId": "hf-bf16",
+      "url": "http://203.0.113.12:8000/v1",
+      "healthUrl": "http://203.0.113.12:8000/health",
+      "apiKey": "****4ed4",
+      "ports": [
+        8000
+      ],
+      "portsOpened": true,
+      "openedPorts": [
+        {
+          "securityGroupId": "gpu-vm-aws",
+          "port": 8000,
+          "protocol": "TCP",
+          "result": "added"
+        }
+      ]
+    },
+    {
+      "nsId": "gpu-vm",
+      "infraId": "gpu-vm",
+      "nodeId": "azure-1",
+      "csp": "azure",
+      "region": "eastus",
+      "zone": "1",
+      "nodeStatus": "Running",
+      "available": true,
+      "host": "203.0.113.31",
+      "type": "app",
+      "workKey": "app-open-webui",
+      "deploymentId": "78d5d7c7-a8d1-4831-896b-91742310d6e9",
+      "deployedAt": "2026-11-17T15:04:23.529010513Z",
+      "name": "open-webui",
+      "version": 1,
+      "urls": [
+        {
+          "port": 3000,
+          "url": "http://203.0.113.31:3000"
+        }
+      ],
+      "ports": [
+        3000
+      ],
+      "portsOpened": true,
+      "openedPorts": [
+        {
+          "securityGroupId": "gpu-vm-azure",
+          "port": 3000,
+          "protocol": "TCP",
+          "result": "added"
+        }
+      ]
+    },
+    {
+      "nsId": "gpu-vm",
+      "infraId": "gpu-vm",
+      "nodeId": "azure-1",
+      "csp": "azure",
+      "region": "eastus",
+      "zone": "1",
+      "nodeStatus": "Running",
+      "available": true,
+      "host": "203.0.113.31",
+      "type": "inference",
+      "workKey": "ms-ollama",
+      "deploymentId": "16704908-1c22-4397-b582-6d6475c36659",
+      "deployedAt": "2026-11-17T09:41:33.654644644Z",
+      "runtimeId": "ollama",
+      "modelId": "qwen3-vl-8b",
+      "artifactId": "ollama-gguf",
+      "url": "http://203.0.113.31:11434/v1",
+      "healthUrl": "http://203.0.113.31:11434/",
+      "ports": [
+        11434
+      ],
+      "portsOpened": true,
+      "openedPorts": [
+        {
+          "securityGroupId": "gpu-vm-azure",
+          "port": 11434,
+          "protocol": "TCP",
+          "result": "added"
+        }
+      ]
+    },
+    {
+      "nsId": "gpu-vm",
+      "infraId": "gpu-vm",
+      "nodeId": "gcp-us-central1-2",
+      "csp": "gcp",
+      "region": "us-central1",
+      "zone": "us-central1-a",
+      "nodeStatus": "Running",
+      "available": true,
+      "host": "203.0.113.22",
+      "type": "app",
+      "workKey": "app-langflow",
+      "deploymentId": "f633fe00-18b5-44df-a932-c88ac27ef735",
+      "deployedAt": "2026-11-17T15:07:17.801549535Z",
+      "name": "langflow",
+      "version": 1,
+      "urls": [
+        {
+          "port": 7860,
+          "url": "http://203.0.113.22:7860"
+        }
+      ],
+      "ports": [
+        7860
+      ],
+      "portsOpened": true,
+      "openedPorts": [
+        {
+          "securityGroupId": "gpu-vm-gcp-us-central1",
+          "port": 7860,
+          "protocol": "TCP",
+          "result": "added"
+        }
+      ]
+    },
+    {
+      "nsId": "gpu-vm",
+      "infraId": "gpu-vm",
+      "nodeId": "gcp-us-central1-2",
+      "csp": "gcp",
+      "region": "us-central1",
+      "zone": "us-central1-a",
+      "nodeStatus": "Running",
+      "available": true,
+      "host": "203.0.113.22",
+      "type": "inference",
+      "workKey": "ms-vllm",
+      "deploymentId": "a6f274a8-e83b-4cf1-8390-eacd915782d5",
+      "deployedAt": "2026-11-17T09:53:10.055601728Z",
+      "runtimeId": "vllm",
+      "modelId": "ministral-3-8b",
+      "artifactId": "hf-fp8",
+      "url": "http://203.0.113.22:8000/v1",
+      "healthUrl": "http://203.0.113.22:8000/health",
+      "apiKey": "****4e05",
+      "ports": [
+        8000
+      ],
+      "portsOpened": true,
+      "openedPorts": [
+        {
+          "securityGroupId": "gpu-vm-gcp-us-central1",
+          "port": 8000,
+          "protocol": "TCP",
+          "result": "added"
+        }
+      ]
+    }
+  ],
+  "total": 6,
+  "limit": 100,
+  "offset": 0
+}

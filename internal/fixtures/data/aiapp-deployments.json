@@ -1,0 +1,778 @@
+{
+  "deployments": [
+    {
+      "id": "f633fe00-18b5-44df-a932-c88ac27ef735",
+      "type": "app",
+      "status": "running",
+      "dryRun": false,
+      "request": {
+        "type": "app",
+        "targets": [
+          {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "gcp-us-central1-2"
+          }
+        ],
+        "app": {
+          "name": "langflow",
+          "version": 1,
+          "env": {
+            "LANGFLOW_SUPERUSER_PASSWORD": "<정한 비밀번호>",
+            "MODEL_API_KEY": "****4e05",
+            "MODEL_BASE_URL": "http://203.0.113.22:8000/v1"
+          }
+        }
+      },
+      "nodes": [
+        {
+          "target": {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "gcp-us-central1-2"
+          },
+          "status": "running",
+          "node": {
+            "csp": "gcp",
+            "region": "us-central1",
+            "zone": "us-central1-a",
+            "host": "203.0.113.22",
+            "port": 22,
+            "user": "cb-user",
+            "specId": "gcp+us-central1+g2-standard-8"
+          },
+          "sshUser": "cb-user",
+          "sshUserSource": "tumblebug",
+          "gpu": true,
+          "gpuSource": "spec",
+          "stageDir": "/var/lib/aiapp/stage/f633fe00-18b5-44df-a932-c88ac27ef735/gcp-gcp-us-central1-2",
+          "workKey": "app-langflow",
+          "nodeDir": "/opt/aiapp/app-langflow",
+          "ports": [
+            7860
+          ],
+          "openedPorts": [
+            {
+              "securityGroupId": "gpu-vm-gcp-us-central1",
+              "port": 7860,
+              "protocol": "TCP",
+              "result": "added"
+            }
+          ],
+          "phase": "done",
+          "phaseStartedAt": "2026-11-17T15:07:17.801549535Z",
+          "steps": [
+            {
+              "playbook": "install-gpu-driver.yml",
+              "taskId": 2147483631,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483631",
+              "status": "success",
+              "startedAt": "2026-11-17T15:04:28.442397028Z",
+              "finishedAt": "2026-11-17T15:04:44.519838338Z"
+            },
+            {
+              "playbook": "install-docker.yml",
+              "taskId": 2147483630,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483630",
+              "status": "success",
+              "startedAt": "2026-11-17T15:04:44.525064662Z",
+              "finishedAt": "2026-11-17T15:04:55.604107419Z"
+            },
+            {
+              "playbook": "copy-and-run.yml",
+              "taskId": 2147483629,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483629",
+              "status": "success",
+              "startedAt": "2026-11-17T15:04:55.609002326Z",
+              "finishedAt": "2026-11-17T15:07:11.689137355Z"
+            }
+          ],
+          "startedAt": "2026-11-17T15:04:27.00734374Z",
+          "finishedAt": "2026-11-17T15:07:17.801549535Z"
+        }
+      ],
+      "createdAt": "2026-11-17T15:04:26.997154427Z",
+      "finishedAt": "2026-11-17T15:07:17.807699943Z"
+    },
+    {
+      "id": "78d5d7c7-a8d1-4831-896b-91742310d6e9",
+      "type": "app",
+      "status": "running",
+      "dryRun": false,
+      "request": {
+        "type": "app",
+        "targets": [
+          {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "azure-1"
+          }
+        ],
+        "app": {
+          "name": "open-webui",
+          "version": 1,
+          "env": {
+            "OLLAMA_BASE_URL": "http://203.0.113.31:11434"
+          }
+        }
+      },
+      "nodes": [
+        {
+          "target": {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "azure-1"
+          },
+          "status": "running",
+          "node": {
+            "csp": "azure",
+            "region": "eastus",
+            "zone": "1",
+            "host": "203.0.113.31",
+            "port": 22,
+            "user": "cb-user",
+            "specId": "azure+eastus+standard_nc40ads_h100_v5"
+          },
+          "sshUser": "cb-user",
+          "sshUserSource": "tumblebug",
+          "gpu": true,
+          "gpuSource": "spec",
+          "stageDir": "/var/lib/aiapp/stage/78d5d7c7-a8d1-4831-896b-91742310d6e9/azure-azure-1",
+          "workKey": "app-open-webui",
+          "nodeDir": "/opt/aiapp/app-open-webui",
+          "ports": [
+            3000
+          ],
+          "openedPorts": [
+            {
+              "securityGroupId": "gpu-vm-azure",
+              "port": 3000,
+              "protocol": "TCP",
+              "result": "added"
+            }
+          ],
+          "phase": "done",
+          "phaseStartedAt": "2026-11-17T15:04:23.529010513Z",
+          "steps": [
+            {
+              "playbook": "install-gpu-driver.yml",
+              "taskId": 2147483634,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483634",
+              "status": "success",
+              "startedAt": "2026-11-17T15:00:59.39118236Z",
+              "finishedAt": "2026-11-17T15:01:10.472702054Z"
+            },
+            {
+              "playbook": "install-docker.yml",
+              "taskId": 2147483633,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483633",
+              "status": "success",
+              "startedAt": "2026-11-17T15:01:10.478553629Z",
+              "finishedAt": "2026-11-17T15:01:16.556153852Z"
+            },
+            {
+              "playbook": "copy-and-run.yml",
+              "taskId": 2147483632,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483632",
+              "status": "success",
+              "startedAt": "2026-11-17T15:01:16.561053123Z",
+              "finishedAt": "2026-11-17T15:04:17.643660809Z"
+            }
+          ],
+          "startedAt": "2026-11-17T15:00:56.48864823Z",
+          "finishedAt": "2026-11-17T15:04:23.529010513Z"
+        }
+      ],
+      "createdAt": "2026-11-17T15:00:56.477065168Z",
+      "finishedAt": "2026-11-17T15:04:23.534108173Z"
+    },
+    {
+      "id": "d7f87c47-e69c-4c97-b6a3-d0f3b6905086",
+      "type": "app",
+      "status": "running",
+      "dryRun": false,
+      "request": {
+        "type": "app",
+        "targets": [
+          {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "aws-2"
+          }
+        ],
+        "app": {
+          "name": "dify",
+          "version": 1,
+          "env": {
+            "VLLM_BASE_URL": "http://203.0.113.12:8000/v1"
+          }
+        }
+      },
+      "nodes": [
+        {
+          "target": {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "aws-2"
+          },
+          "status": "running",
+          "node": {
+            "csp": "aws",
+            "region": "us-east-1",
+            "zone": "us-east-1a",
+            "host": "203.0.113.12",
+            "port": 22,
+            "user": "cb-user",
+            "specId": "aws+us-east-1+g6.2xlarge"
+          },
+          "sshUser": "cb-user",
+          "sshUserSource": "tumblebug",
+          "gpu": true,
+          "gpuSource": "spec",
+          "stageDir": "/var/lib/aiapp/stage/d7f87c47-e69c-4c97-b6a3-d0f3b6905086/aws-aws-2",
+          "workKey": "app-dify",
+          "nodeDir": "/opt/aiapp/app-dify",
+          "ports": [
+            80
+          ],
+          "openedPorts": [
+            {
+              "securityGroupId": "gpu-vm-aws",
+              "port": 80,
+              "protocol": "TCP",
+              "result": "added"
+            }
+          ],
+          "phase": "done",
+          "phaseStartedAt": "2026-11-17T15:00:49.986310664Z",
+          "steps": [
+            {
+              "playbook": "install-gpu-driver.yml",
+              "taskId": 2147483637,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483637",
+              "status": "success",
+              "startedAt": "2026-11-17T14:57:06.089496346Z",
+              "finishedAt": "2026-11-17T14:57:17.164953369Z"
+            },
+            {
+              "playbook": "install-docker.yml",
+              "taskId": 2147483636,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483636",
+              "status": "success",
+              "startedAt": "2026-11-17T14:57:17.170604736Z",
+              "finishedAt": "2026-11-17T14:57:28.249779081Z"
+            },
+            {
+              "playbook": "copy-and-run.yml",
+              "taskId": 2147483635,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483635",
+              "status": "success",
+              "startedAt": "2026-11-17T14:57:28.256086212Z",
+              "finishedAt": "2026-11-17T15:00:49.340607216Z"
+            }
+          ],
+          "startedAt": "2026-11-17T14:57:05.93334175Z",
+          "finishedAt": "2026-11-17T15:00:49.986310664Z"
+        }
+      ],
+      "createdAt": "2026-11-17T14:57:05.923462528Z",
+      "finishedAt": "2026-11-17T15:00:49.991304344Z"
+    },
+    {
+      "id": "a6f274a8-e83b-4cf1-8390-eacd915782d5",
+      "type": "inference",
+      "status": "running",
+      "dryRun": false,
+      "request": {
+        "type": "inference",
+        "targets": [
+          {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "gcp-us-central1-2"
+          }
+        ],
+        "inference": {
+          "modelId": "ministral-3-8b",
+          "artifactId": "hf-fp8",
+          "runtimeId": "vllm"
+        }
+      },
+      "nodes": [
+        {
+          "target": {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "gcp-us-central1-2"
+          },
+          "status": "running",
+          "node": {
+            "csp": "gcp",
+            "region": "us-central1",
+            "zone": "us-central1-a",
+            "host": "203.0.113.22",
+            "port": 22,
+            "user": "cb-user",
+            "specId": "gcp+us-central1+g2-standard-8"
+          },
+          "sshUser": "cb-user",
+          "sshUserSource": "tumblebug",
+          "gpu": true,
+          "gpuSource": "spec",
+          "gpuCheck": "nvidia-smi: 43980, VLLM::EngineCore, 20612 MiB",
+          "stageDir": "/var/lib/aiapp/stage/a6f274a8-e83b-4cf1-8390-eacd915782d5/gcp-gcp-us-central1-2",
+          "workKey": "ms-vllm",
+          "nodeDir": "/opt/aiapp/ms-vllm",
+          "compose": "# Model service: ministral-3-8b (hf-fp8) on vllm.\n# Generated by the AI-App service. HF_TOKEN is read from the environment or\n# from a .env file next to this file.\nservices:\n  engine:\n    image: \"vllm/vllm-openai:v0.32.0\"\n    restart: unless-stopped\n    command: [\"--model\", \"mistralai/Ministral-3-8B-Instruct-2512\", \"--port\", \"8000\", \"--max-model-len\", \"32768\", \"--tokenizer-mode\", \"mistral\", \"--config-format\", \"mistral\", \"--load-format\", \"mistral\"]\n    ports:\n      - \"8000:8000\"\n    ipc: host\n    environment:\n      \"HF_TOKEN\": \"${HF_TOKEN:-}\"\n      \"VLLM_API_KEY\": \"****4e05\"\n    volumes:\n      - hf-cache:/root/.cache/huggingface\n    deploy:\n      resources:\n        reservations:\n          devices:\n            - driver: nvidia\n              count: all\n              capabilities: [gpu]\n\nvolumes:\n  hf-cache:\n",
+          "serviceUrl": "http://203.0.113.22:8000/v1",
+          "apiKey": "****4e05",
+          "ports": [
+            8000
+          ],
+          "openedPorts": [
+            {
+              "securityGroupId": "gpu-vm-gcp-us-central1",
+              "port": 8000,
+              "protocol": "TCP",
+              "result": "added"
+            }
+          ],
+          "phase": "done",
+          "phaseStartedAt": "2026-11-17T09:53:10.055601728Z",
+          "steps": [
+            {
+              "playbook": "install-gpu-driver.yml",
+              "taskId": 2147483640,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483640",
+              "status": "success",
+              "startedAt": "2026-11-17T09:41:35.484912976Z",
+              "finishedAt": "2026-11-17T09:41:46.560578396Z"
+            },
+            {
+              "playbook": "install-docker.yml",
+              "taskId": 2147483639,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483639",
+              "status": "success",
+              "startedAt": "2026-11-17T09:41:46.563613932Z",
+              "finishedAt": "2026-11-17T09:45:07.636977692Z"
+            },
+            {
+              "playbook": "compose-up.yml",
+              "taskId": 2147483638,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483638",
+              "status": "success",
+              "startedAt": "2026-11-17T09:45:07.640081242Z",
+              "finishedAt": "2026-11-17T09:53:03.801118134Z"
+            }
+          ],
+          "startedAt": "2026-11-17T09:41:34.950121845Z",
+          "finishedAt": "2026-11-17T09:53:10.055601728Z"
+        }
+      ],
+      "createdAt": "2026-11-17T09:41:34.944766209Z",
+      "finishedAt": "2026-11-17T09:53:10.065430033Z"
+    },
+    {
+      "id": "16704908-1c22-4397-b582-6d6475c36659",
+      "type": "inference",
+      "status": "running",
+      "dryRun": false,
+      "request": {
+        "type": "inference",
+        "targets": [
+          {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "azure-1"
+          }
+        ],
+        "inference": {
+          "modelId": "qwen3-vl-8b",
+          "artifactId": "ollama-gguf",
+          "runtimeId": "ollama"
+        }
+      },
+      "nodes": [
+        {
+          "target": {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "azure-1"
+          },
+          "status": "running",
+          "node": {
+            "csp": "azure",
+            "region": "eastus",
+            "zone": "1",
+            "host": "203.0.113.31",
+            "port": 22,
+            "user": "cb-user",
+            "specId": "azure+eastus+standard_nc40ads_h100_v5"
+          },
+          "sshUser": "cb-user",
+          "sshUserSource": "tumblebug",
+          "gpu": true,
+          "gpuSource": "spec",
+          "gpuCheck": "log: time=2026-11-17T09:40:23.855Z level=INFO source=types.go:32 msg=\"inference compute\" id=0 filter_id=0 library=CUDA compute=9.0 name=CUDA0 description=\"NVIDIA H100 NVL\" libdirs=ollama,cuda_v13 driver=13.0 pci_id=0001:00:00.0 type=discrete total=\"93.1 GiB\" available=\"92.6 GiB\"",
+          "stageDir": "/var/lib/aiapp/stage/16704908-1c22-4397-b582-6d6475c36659/azure-azure-1",
+          "workKey": "ms-ollama",
+          "nodeDir": "/opt/aiapp/ms-ollama",
+          "compose": "# Model service: qwen3-vl-8b (ollama-gguf) on ollama.\n# Generated by the AI-App service. The model-pull container exits after the\n# model is pulled; that is expected.\nservices:\n  engine:\n    image: \"ollama/ollama:0.40.13\"\n    restart: unless-stopped\n    ports:\n      - \"11434:11434\"\n    volumes:\n      - ollama:/root/.ollama\n    healthcheck:\n      test: [\"CMD\", \"ollama\", \"list\"]\n      interval: 5s\n      timeout: 5s\n      retries: 60\n    deploy:\n      resources:\n        reservations:\n          devices:\n            - driver: nvidia\n              count: all\n              capabilities: [gpu]\n\n  model-pull:\n    image: \"ollama/ollama:0.40.13\"\n    restart: \"no\"\n    depends_on:\n      engine:\n        condition: service_healthy\n    environment:\n      OLLAMA_HOST: \"http://engine:11434\"\n    command: [\"pull\", \"qwen3-vl:8b\"]\n\nvolumes:\n  ollama:\n",
+          "serviceUrl": "http://203.0.113.31:11434/v1",
+          "ports": [
+            11434
+          ],
+          "openedPorts": [
+            {
+              "securityGroupId": "gpu-vm-azure",
+              "port": 11434,
+              "protocol": "TCP",
+              "result": "added"
+            }
+          ],
+          "phase": "done",
+          "phaseStartedAt": "2026-11-17T09:41:33.654644644Z",
+          "steps": [
+            {
+              "playbook": "install-gpu-driver.yml",
+              "taskId": 2147483643,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483643",
+              "status": "success",
+              "startedAt": "2026-11-17T09:38:15.207248538Z",
+              "finishedAt": "2026-11-17T09:38:21.281685404Z"
+            },
+            {
+              "playbook": "install-docker.yml",
+              "taskId": 2147483642,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483642",
+              "status": "success",
+              "startedAt": "2026-11-17T09:38:21.283608428Z",
+              "finishedAt": "2026-11-17T09:38:47.352798457Z"
+            },
+            {
+              "playbook": "compose-up.yml",
+              "taskId": 2147483641,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483641",
+              "status": "success",
+              "startedAt": "2026-11-17T09:38:47.354882949Z",
+              "finishedAt": "2026-11-17T09:41:28.445836722Z"
+            }
+          ],
+          "startedAt": "2026-11-17T09:38:14.455938649Z",
+          "finishedAt": "2026-11-17T09:41:33.654644644Z"
+        }
+      ],
+      "createdAt": "2026-11-17T09:38:14.451666264Z",
+      "finishedAt": "2026-11-17T09:41:33.661629077Z"
+    },
+    {
+      "id": "0eb3998a-991e-489d-97f0-bedb58b43f9f",
+      "type": "inference",
+      "status": "running",
+      "dryRun": false,
+      "request": {
+        "type": "inference",
+        "targets": [
+          {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "aws-2"
+          }
+        ],
+        "inference": {
+          "modelId": "qwen3-embedding-0.6b",
+          "artifactId": "hf-bf16",
+          "runtimeId": "vllm"
+        }
+      },
+      "nodes": [
+        {
+          "target": {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "aws-2"
+          },
+          "status": "running",
+          "node": {
+            "csp": "aws",
+            "region": "us-east-1",
+            "zone": "us-east-1a",
+            "host": "203.0.113.12",
+            "port": 22,
+            "user": "cb-user",
+            "specId": "aws+us-east-1+g6.2xlarge"
+          },
+          "sshUser": "cb-user",
+          "sshUserSource": "tumblebug",
+          "gpu": true,
+          "gpuSource": "spec",
+          "gpuCheck": "nvidia-smi: 31865, VLLM::EngineCore, 20648 MiB",
+          "stageDir": "/var/lib/aiapp/stage/0eb3998a-991e-489d-97f0-bedb58b43f9f/aws-aws-2",
+          "workKey": "ms-vllm",
+          "nodeDir": "/opt/aiapp/ms-vllm",
+          "compose": "# Model service: qwen3-embedding-0.6b (hf-bf16) on vllm.\n# Generated by the AI-App service. HF_TOKEN is read from the environment or\n# from a .env file next to this file.\nservices:\n  engine:\n    image: \"vllm/vllm-openai:v0.32.0\"\n    restart: unless-stopped\n    command: [\"--model\", \"Qwen/Qwen3-Embedding-0.6B\", \"--port\", \"8000\", \"--runner\", \"pooling\"]\n    ports:\n      - \"8000:8000\"\n    ipc: host\n    environment:\n      \"HF_TOKEN\": \"${HF_TOKEN:-}\"\n      \"VLLM_API_KEY\": \"****4ed4\"\n    volumes:\n      - hf-cache:/root/.cache/huggingface\n    deploy:\n      resources:\n        reservations:\n          devices:\n            - driver: nvidia\n              count: all\n              capabilities: [gpu]\n\nvolumes:\n  hf-cache:\n",
+          "serviceUrl": "http://203.0.113.12:8000/v1",
+          "apiKey": "****4ed4",
+          "ports": [
+            8000
+          ],
+          "openedPorts": [
+            {
+              "securityGroupId": "gpu-vm-aws",
+              "port": 8000,
+              "protocol": "TCP",
+              "result": "added"
+            }
+          ],
+          "phase": "done",
+          "phaseStartedAt": "2026-11-17T09:38:07.63795744Z",
+          "steps": [
+            {
+              "playbook": "install-gpu-driver.yml",
+              "taskId": 2147483646,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483646",
+              "status": "success",
+              "startedAt": "2026-11-17T09:31:33.657551921Z",
+              "finishedAt": "2026-11-17T09:31:44.770800934Z"
+            },
+            {
+              "playbook": "install-docker.yml",
+              "taskId": 2147483645,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483645",
+              "status": "success",
+              "startedAt": "2026-11-17T09:31:44.771210544Z",
+              "finishedAt": "2026-11-17T09:31:55.848003158Z"
+            },
+            {
+              "playbook": "compose-up.yml",
+              "taskId": 2147483644,
+              "sshUser": "cb-user",
+              "taskUrl": "http://127.0.0.1:3001/project/1/history?t=2147483644",
+              "status": "success",
+              "startedAt": "2026-11-17T09:31:55.848739739Z",
+              "finishedAt": "2026-11-17T09:38:07.002961582Z"
+            }
+          ],
+          "startedAt": "2026-11-17T09:31:33.515661877Z",
+          "finishedAt": "2026-11-17T09:38:07.63795744Z"
+        }
+      ],
+      "createdAt": "2026-11-17T09:31:33.514305396Z",
+      "finishedAt": "2026-11-17T09:38:07.645573012Z"
+    },
+    {
+      "id": "06df36c8-0ac0-40b8-bfda-f6cdcd86f8c4",
+      "type": "inference",
+      "status": "dry-run",
+      "dryRun": true,
+      "request": {
+        "type": "inference",
+        "targets": [
+          {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "gcp-us-central1-2"
+          }
+        ],
+        "inference": {
+          "modelId": "ministral-3-8b",
+          "artifactId": "hf-fp8",
+          "runtimeId": "vllm"
+        }
+      },
+      "nodes": [
+        {
+          "target": {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "gcp-us-central1-2"
+          },
+          "status": "dry-run",
+          "node": {
+            "csp": "gcp",
+            "region": "us-central1",
+            "zone": "us-central1-a",
+            "host": "203.0.113.22",
+            "port": 22,
+            "user": "cb-user",
+            "specId": "gcp+us-central1+g2-standard-8"
+          },
+          "sshUser": "cb-user",
+          "sshUserSource": "tumblebug",
+          "gpu": true,
+          "gpuSource": "spec",
+          "stageDir": "/var/lib/aiapp/stage/06df36c8-0ac0-40b8-bfda-f6cdcd86f8c4/gcp-gcp-us-central1-2",
+          "workKey": "ms-vllm",
+          "nodeDir": "/opt/aiapp/ms-vllm",
+          "compose": "# Model service: ministral-3-8b (hf-fp8) on vllm.\n# Generated by the AI-App service. HF_TOKEN is read from the environment or\n# from a .env file next to this file.\nservices:\n  engine:\n    image: \"vllm/vllm-openai:v0.32.0\"\n    restart: unless-stopped\n    command: [\"--model\", \"mistralai/Ministral-3-8B-Instruct-2512\", \"--port\", \"8000\", \"--max-model-len\", \"32768\", \"--tokenizer-mode\", \"mistral\", \"--config-format\", \"mistral\", \"--load-format\", \"mistral\"]\n    ports:\n      - \"8000:8000\"\n    ipc: host\n    environment:\n      \"HF_TOKEN\": \"${HF_TOKEN:-}\"\n      \"VLLM_API_KEY\": \"****4e05\"\n    volumes:\n      - hf-cache:/root/.cache/huggingface\n    deploy:\n      resources:\n        reservations:\n          devices:\n            - driver: nvidia\n              count: all\n              capabilities: [gpu]\n\nvolumes:\n  hf-cache:\n",
+          "serviceUrl": "http://203.0.113.22:8000/v1",
+          "apiKey": "****4e05",
+          "ports": [
+            8000
+          ],
+          "phase": "staging",
+          "phaseStartedAt": "2026-11-17T09:25:14.662430103Z",
+          "startedAt": "2026-11-17T09:25:13.536218216Z",
+          "finishedAt": "2026-11-17T09:25:14.66384285Z"
+        }
+      ],
+      "createdAt": "2026-11-17T09:25:13.535856166Z",
+      "finishedAt": "2026-11-17T09:25:14.664360399Z"
+    },
+    {
+      "id": "099b23c8-ddd9-4627-be54-9722882dba63",
+      "type": "inference",
+      "status": "dry-run",
+      "dryRun": true,
+      "request": {
+        "type": "inference",
+        "targets": [
+          {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "azure-1"
+          }
+        ],
+        "inference": {
+          "modelId": "qwen3-vl-8b",
+          "artifactId": "ollama-gguf",
+          "runtimeId": "ollama"
+        }
+      },
+      "nodes": [
+        {
+          "target": {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "azure-1"
+          },
+          "status": "dry-run",
+          "node": {
+            "csp": "azure",
+            "region": "eastus",
+            "zone": "1",
+            "host": "203.0.113.31",
+            "port": 22,
+            "user": "cb-user",
+            "specId": "azure+eastus+standard_nc40ads_h100_v5"
+          },
+          "sshUser": "cb-user",
+          "sshUserSource": "tumblebug",
+          "gpu": true,
+          "gpuSource": "spec",
+          "stageDir": "/var/lib/aiapp/stage/099b23c8-ddd9-4627-be54-9722882dba63/azure-azure-1",
+          "workKey": "ms-ollama",
+          "nodeDir": "/opt/aiapp/ms-ollama",
+          "compose": "# Model service: qwen3-vl-8b (ollama-gguf) on ollama.\n# Generated by the AI-App service. The model-pull container exits after the\n# model is pulled; that is expected.\nservices:\n  engine:\n    image: \"ollama/ollama:0.40.13\"\n    restart: unless-stopped\n    ports:\n      - \"11434:11434\"\n    volumes:\n      - ollama:/root/.ollama\n    healthcheck:\n      test: [\"CMD\", \"ollama\", \"list\"]\n      interval: 5s\n      timeout: 5s\n      retries: 60\n    deploy:\n      resources:\n        reservations:\n          devices:\n            - driver: nvidia\n              count: all\n              capabilities: [gpu]\n\n  model-pull:\n    image: \"ollama/ollama:0.40.13\"\n    restart: \"no\"\n    depends_on:\n      engine:\n        condition: service_healthy\n    environment:\n      OLLAMA_HOST: \"http://engine:11434\"\n    command: [\"pull\", \"qwen3-vl:8b\"]\n\nvolumes:\n  ollama:\n",
+          "serviceUrl": "http://203.0.113.31:11434/v1",
+          "ports": [
+            11434
+          ],
+          "phase": "staging",
+          "phaseStartedAt": "2026-11-17T09:25:13.480518037Z",
+          "startedAt": "2026-11-17T09:25:09.879896591Z",
+          "finishedAt": "2026-11-17T09:25:13.481756344Z"
+        }
+      ],
+      "createdAt": "2026-11-17T09:25:09.879569234Z",
+      "finishedAt": "2026-11-17T09:25:13.482119241Z"
+    },
+    {
+      "id": "50ef4bc3-24e6-4537-9b8f-dabfab3c021a",
+      "type": "inference",
+      "status": "dry-run",
+      "dryRun": true,
+      "request": {
+        "type": "inference",
+        "targets": [
+          {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "aws-2"
+          }
+        ],
+        "inference": {
+          "modelId": "qwen3-embedding-0.6b",
+          "artifactId": "hf-bf16",
+          "runtimeId": "vllm"
+        }
+      },
+      "nodes": [
+        {
+          "target": {
+            "kind": "node",
+            "nsId": "gpu-vm",
+            "infraId": "gpu-vm",
+            "nodeId": "aws-2"
+          },
+          "status": "dry-run",
+          "node": {
+            "csp": "aws",
+            "region": "us-east-1",
+            "zone": "us-east-1a",
+            "host": "203.0.113.12",
+            "port": 22,
+            "user": "cb-user",
+            "specId": "aws+us-east-1+g6.2xlarge"
+          },
+          "sshUser": "cb-user",
+          "sshUserSource": "tumblebug",
+          "gpu": true,
+          "gpuSource": "spec",
+          "stageDir": "/var/lib/aiapp/stage/50ef4bc3-24e6-4537-9b8f-dabfab3c021a/aws-aws-2",
+          "workKey": "ms-vllm",
+          "nodeDir": "/opt/aiapp/ms-vllm",
+          "compose": "# Model service: qwen3-embedding-0.6b (hf-bf16) on vllm.\n# Generated by the AI-App service. HF_TOKEN is read from the environment or\n# from a .env file next to this file.\nservices:\n  engine:\n    image: \"vllm/vllm-openai:v0.32.0\"\n    restart: unless-stopped\n    command: [\"--model\", \"Qwen/Qwen3-Embedding-0.6B\", \"--port\", \"8000\", \"--runner\", \"pooling\"]\n    ports:\n      - \"8000:8000\"\n    ipc: host\n    environment:\n      \"HF_TOKEN\": \"${HF_TOKEN:-}\"\n      \"VLLM_API_KEY\": \"****4ed4\"\n    volumes:\n      - hf-cache:/root/.cache/huggingface\n    deploy:\n      resources:\n        reservations:\n          devices:\n            - driver: nvidia\n              count: all\n              capabilities: [gpu]\n\nvolumes:\n  hf-cache:\n",
+          "serviceUrl": "http://203.0.113.12:8000/v1",
+          "apiKey": "****4ed4",
+          "ports": [
+            8000
+          ],
+          "phase": "staging",
+          "phaseStartedAt": "2026-11-17T09:25:09.824703581Z",
+          "startedAt": "2026-11-17T09:25:09.717902347Z",
+          "finishedAt": "2026-11-17T09:25:09.825918114Z"
+        }
+      ],
+      "createdAt": "2026-11-17T09:25:09.717681105Z",
+      "finishedAt": "2026-11-17T09:25:09.826423196Z"
+    }
+  ],
+  "total": 9,
+  "limit": 20,
+  "offset": 0
+}
