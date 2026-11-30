@@ -62,7 +62,7 @@ make run                                   # BFF, api 모드, :8080
 | POST `/api/v1/services` (`Idempotency-Key`) | 서비스 생성 작업. 202 + 작업 (GPU-VM → Runtime → Model → AI-App, 응용이 없으면 3단계) |
 | POST `/api/v1/services/{id}/layers/{vm\|inference\|app}/{start\|stop}` | 계층 기동 · 중지. 202 + 작업 |
 | POST `/api/v1/services/{id}/start-all`, `/stop-all` | 전체 기동 · 중지 |
-| DELETE `/api/v1/services/{id}` | 서비스 삭제 작업 (응용 → 추론 내리기 → VM 종료 → 노드 기록 삭제). 생성에 실패한(Failed) VM은 종료할 VM이 없어 기록만 지운다. **포털이 만든 VM(`managed-by: ai-mcmp-portal`)만**, 아니면 403 `FORBIDDEN` |
+| DELETE `/api/v1/services/{id}` | 서비스 삭제 작업 (응용 → 추론 내리기 → VM 종료 → 노드 기록 삭제). 생성에 실패한(Failed) VM은 종료할 VM이 없어 기록만 지운다. 마지막으로 그 노드 그룹의 보안 그룹도 지운다(실패해도 작업은 성공으로 끝나고, 남은 것은 `sharedResources` 해제로 정리). **포털이 만든 VM(`managed-by: ai-mcmp-portal`)만**, 아니면 403 `FORBIDDEN` |
 | GET `/api/v1/instances` | 네임스페이스의 모든 노드 |
 | GET `/api/v1/tasks?serviceId=`, `/tasks/{id}` | 작업 진행 (단계, AI-App phase) |
 
@@ -90,7 +90,7 @@ make run                                   # BFF, api 모드, :8080
   2. `ZoneCapacity`(그 zone만 재고 없음)면 같은 리전의 다른 zone으로 다시 만든다. CSP가 알려 준 zone(AWS)을 먼저, 그다음 스펙이 제공되는 zone 순이다.
   3. `RegionCapacity`(리전 전체)이거나 zone을 다 써도 안 되면 대체 스펙으로 넘어가 같은 순서로 시도한다. Tumblebug 사전 확인에서 `SoldOut`인 스펙은 시도하지 않는다. 기본 순서는 ETRI CLI와 같다. AWS는 `g6.2xlarge` → `g6.4xlarge` → `g6.xlarge` → `g5.2xlarge`(모두 us-east-1)이다. GCP는 `g2-standard-8`로 us-west4 → us-central1 → us-east1 → us-west1 → northamerica-northeast2이며, 고른 us-central1보다 us-west4를 먼저 시도한다(대체 목록에 고른 스펙을 넣으면 그 자리에서 시도한다). 모두 GPU 메모리가 24GB라 모델 적합도 판정이 그대로 맞는다.
   4. 고른 스펙에서 쿼터 · 권한 · 요청 오류(`AccountQuota` 등)가 나면 바로 멈춘다. 다른 스펙으로 넘어가면 원인이 가려지기 때문이다. 대체 스펙이 쓸 수 없으면(이미지 없음, 쿼터 초과, 검토 거절) 건너뛴다.
-  - 시도마다 노드 그룹 이름을 바꾼다(`이름`, `이름-r2`, `이름-r3` …). Tumblebug이 같은 이름의 보안 그룹을 다른 zone 네트워크에서 다시 쓰면 SSH가 막히기 때문이다(AI-App `docs/api/etri.md`). 한 생성 안에서는 같은 이름을 다시 쓰지 않고(지운 노드의 보안 그룹은 남음), 다른 서비스가 쓰는 이름은 건너뛴다. 입력한 이름은 노드 라벨 `aimcmp-service-name`에 남기고 화면은 그 이름을 쓴다. 실패한 시도의 노드 기록은 이번 생성이 만든 것(라벨로 확인)만 지운다(AI-API `DELETE …?force=true`, Failed 노드만 허용). 실패한 시도가 만든 보안 그룹 · zone 네트워크는 Tumblebug에 남는다. 한 번의 생성에서 최대 10번 시도한다.
+  - 시도마다 노드 그룹 이름을 바꾼다(`이름`, `이름-r2`, `이름-r3` …). Tumblebug이 같은 이름의 보안 그룹을 다른 zone 네트워크에서 다시 쓰면 SSH가 막히기 때문이다(AI-App `docs/api/etri.md`). 한 생성 안에서는 같은 이름을 다시 쓰지 않고(지운 노드의 보안 그룹은 남음), 다른 서비스가 쓰는 이름은 건너뛴다. 입력한 이름은 노드 라벨 `aimcmp-service-name`에 남기고 화면은 그 이름을 쓴다. 실패한 시도의 노드 기록은 이번 생성이 만든 것(라벨로 확인)만 지우고(AI-API `DELETE …?force=true`, Failed 노드만 허용), 그 노드 그룹의 보안 그룹(`{infra}-{group}`)도 지운다(AI-API `DELETE …/node-groups/{group}/security-group`, 노드가 남은 그룹은 409). 보안 그룹이 남으면 같은 이름의 다음 생성이 다른 리전에서 그것을 다시 써 실패한다(11/30 us-west4). zone마다 만든 네트워크 · SSH 키는 Tumblebug에 남으니 Tumblebug의 `DELETE /ns/{ns}/sharedResources?dryRun=true`로 보고 지운다(쓰는 VM이 없는 자동 생성 자원만 지움). 한 번의 생성에서 최대 24번 시도한다(ETRI CLI 목록 전체).
   - AWS 대체 스펙은 같은 리전이라 고른 스펙의 AMI를 쓰고, GCP 이미지는 리전과 상관없이 같은 이미지를 쓴다. AWS에서 다른 리전으로 가는 대체 스펙은 `BFF_IMAGES_FILE`에 이미지를 넣어야 한다.
 - 생성 작업의 단계는 시안을 따른다: GPU-VM 생성(사전 검토 포함) → Runtime 설치 · 기동 → Model 배포 · 로드 → AI-App 배포 · Endpoint 발급(응용을 고른 경우만). Runtime과 Model은 AI-App 추론 배포 한 번이고, `portal.InferenceStep`이 phase로 나눈다(서비스 응답 대기부터 Model).
 - AI-App이 dry-run이면 배포와 추론 · 응용 기동 · 중지를 409로 거절한다. dry-run에서는 AI-App이 노드에 아무것도 하지 않는데 VM 생성은 실제로 되기 때문이다. VM만 바꾸는 요청은 Tumblebug로 가므로 막지 않는다.

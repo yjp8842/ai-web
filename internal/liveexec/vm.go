@@ -43,8 +43,10 @@ func (e *Executor) candidates(chosen string) []string {
 	return append([]string{chosen}, list...)
 }
 
-// MaxVMAttempts bounds the node groups one service creation may try.
-const MaxVMAttempts = 10
+// MaxVMAttempts bounds the node groups one service creation may try. It is
+// enough for the whole ETRI CLI list: GCP's five regions with three or four
+// zones each, or AWS's four specs over the zones of us-east-1.
+const MaxVMAttempts = 24
 
 // LoadFallbacks returns DefaultFallbacks with the entries of an optional JSON
 // file {specId: [fallbackSpecId, ...]}; an empty list removes the spec's
@@ -260,7 +262,8 @@ func (e *Executor) tryVM(ctx context.Context, t *portal.Task, r portal.CreateReq
 			if fallback {
 				why = where + ": " + why
 			}
-			return vmTry{end: skip, why: why}
+			// No node, but CB-Tumblebug may have made the group's security group.
+			return vmTry{end: skip, why: why + e.dropSecurityGroup(ctx, e.InfraID, group)}
 		}
 		return vmTry{end: vmStop, why: "만든 노드를 찾지 못했습니다: " + upstream.MessageOf(err)}
 	}
@@ -320,10 +323,26 @@ func (e *Executor) tryVM(ctx context.Context, t *portal.Task, r portal.CreateReq
 		t.Progress(portal.LayerVM, "cleaning-failed", node.ID, "")
 		if err := e.TB.DeleteFailedNode(ctx, e.NS, node.InfraID, node.ID); err != nil && !errors.Is(err, tumblebug.ErrNotFound) {
 			res.why += " (실패한 노드 기록 " + node.ID + "을 지우지 못했습니다: " + upstream.MessageOf(err) + ")"
+		} else {
+			res.why += e.dropSecurityGroup(ctx, node.InfraID, group)
 		}
 	}
 	t.SetService(portal.ServiceID(r.Name, r.Name))
 	return res
+}
+
+// dropSecurityGroup removes the security group of a node group that has no
+// node left. CB-Tumblebug keeps it after the nodes go, and a later group of
+// the same name would reuse it, in another region's network where it does
+// not exist (11/30: us-west4). It answers a note for the task when it fails.
+func (e *Executor) dropSecurityGroup(ctx context.Context, infra, group string) string {
+	if group == "" {
+		return ""
+	}
+	if err := e.TB.DeleteNodeGroupSecurityGroup(ctx, e.NS, infra, group); err != nil && !errors.Is(err, tumblebug.ErrNotFound) {
+		return " (보안 그룹 " + infra + "-" + group + "을 지우지 못했습니다: " + upstream.MessageOf(err) + ")"
+	}
+	return ""
 }
 
 // freeGroup is the node group name of try n: the entered name first, then

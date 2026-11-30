@@ -131,6 +131,19 @@ func (f *fakeTB) AddNodeGroup(ctx context.Context, _, infra string, r tumblebug.
 	return nil
 }
 
+// DeleteNodeGroupSecurityGroup refuses while the group has a node, as AI-API does.
+func (f *fakeTB) DeleteNodeGroupSecurityGroup(_ context.Context, _, infra, group string) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	for _, n := range f.nodes {
+		if n.InfraID == infra && n.NodeGroupID == group {
+			return errors.New("node left in group " + group)
+		}
+	}
+	f.controls = append(f.controls, "sg:"+infra+"-"+group+":delete")
+	return nil
+}
+
 func (f *fakeTB) DeleteFailedNode(_ context.Context, _, _, node string) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
@@ -553,7 +566,7 @@ func TestDeleteService(t *testing.T) {
 	if ai.deps["dep-1"].status != "removed" || ai.deps["dep-2"].status != "removed" {
 		t.Errorf("deployments should be down first")
 	}
-	if _, ok := tb.nodes["svc-a-1"]; ok || !strings.Contains(strings.Join(tb.controls, ","), "svc-a-1:terminate,svc-a-1:delete") {
-		t.Errorf("the VM should be terminated, then its record deleted: %v", tb.controls)
+	if _, ok := tb.nodes["svc-a-1"]; ok || !strings.Contains(strings.Join(tb.controls, ","), "svc-a-1:terminate,svc-a-1:delete,sg:gpu-vm-svc-a:delete") {
+		t.Errorf("the VM should be terminated, then its record and its group's security group deleted: %v", tb.controls)
 	}
 }

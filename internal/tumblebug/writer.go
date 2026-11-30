@@ -40,4 +40,7 @@ type Writer interface {
 	// DeleteFailedNode removes the record of a node whose creation failed
 	// (AI-API refuses it for any node not in Failed).
 	DeleteFailedNode(ctx context.Context, ns, infra, node string) error
+	// DeleteNodeGroupSecurityGroup removes the security group of a node
+	// group with no node left ({infra}-{group}), which outlives its nodes.
+	DeleteNodeGroupSecurityGroup(ctx context.Context, ns, infra, group string) error
 }

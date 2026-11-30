@@ -133,7 +133,10 @@ func TestDeleteFailedNodeSendsForce(t *testing.T) {
 	if err := c.DeleteFailedNode(ctx, "gpu-vm", "gpu-vm", "svc-a-1"); err != nil {
 		t.Fatal(err)
 	}
-	want := "DELETE /v1/infra/infras/gpu-vm/nodes/svc-a-1?ns=gpu-vm\nDELETE /v1/infra/infras/gpu-vm/nodes/svc-a-1?force=true&ns=gpu-vm"
+	if err := c.DeleteNodeGroupSecurityGroup(ctx, "gpu-vm", "gpu-vm", "svc-a"); err != nil {
+		t.Fatal(err)
+	}
+	want := "DELETE /v1/infra/infras/gpu-vm/nodes/svc-a-1?ns=gpu-vm\nDELETE /v1/infra/infras/gpu-vm/nodes/svc-a-1?force=true&ns=gpu-vm\nDELETE /v1/infra/infras/gpu-vm/node-groups/svc-a/security-group?ns=gpu-vm"
 	if got := strings.Join(seen, "\n"); got != want {
 		t.Errorf("calls:\n%s", got)
 	}

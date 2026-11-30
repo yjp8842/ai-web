@@ -50,6 +50,9 @@ func TestCreateTriesAnotherZone(t *testing.T) {
 	if !slices.Contains(tb.controls, "svc-a-1:delete-failed") || tb.nodes["svc-a-1"] != nil {
 		t.Errorf("the failed try's record should be removed: %v", tb.controls)
 	}
+	if !slices.Contains(tb.controls, "sg:gpu-vm-svc-a:delete") || slices.Contains(tb.controls, "sg:gpu-vm-svc-a-r2:delete") {
+		t.Errorf("the failed try's security group goes, the made node's stays: %v", tb.controls)
+	}
 	if got.ServiceID != "gpu-vm~svc-a-r2-1" {
 		t.Errorf("service id should follow the node that was made: %s", got.ServiceID)
 	}
@@ -155,11 +158,11 @@ func TestFallbackImages(t *testing.T) {
 
 func TestDeleteFailedService(t *testing.T) {
 	e, tb, _ := newExec()
-	tb.nodes["svc-b-1"] = &tumblebug.Node{ID: "svc-b-1", InfraID: "gpu-vm", Status: "Failed"}
+	tb.nodes["svc-b-1"] = &tumblebug.Node{ID: "svc-b-1", InfraID: "gpu-vm", NodeGroupID: "svc-b", Status: "Failed"}
 	svc := portal.Service{ID: "gpu-vm~svc-b-1", InfraID: "gpu-vm", NodeID: "svc-b-1", Layers: []portal.Layer{{Key: portal.LayerVM}}}
 	task := portal.NewTaskStore().New(svc.ID, "delete", portal.DeleteSteps(svc))
 	e.DeleteService(context.Background(), nil, svc, task)
-	if got := taskOf(task); got.Status != portal.TaskSucceeded || !slices.Equal(tb.controls, []string{"svc-b-1:delete-failed"}) {
+	if got := taskOf(task); got.Status != portal.TaskSucceeded || !slices.Equal(tb.controls, []string{"svc-b-1:delete-failed", "sg:gpu-vm-svc-b:delete"}) {
 		t.Fatalf("a failed node has no VM to terminate, only its record: %+v %v", got, tb.controls)
 	}
 }
@@ -218,5 +221,39 @@ func TestGCPOrderLikeTheCLI(t *testing.T) {
 	want := []string{"ai-svc-gcp-01 us-west4 ", "ai-svc-gcp-01-r2 us-central1 ", "ai-svc-gcp-01-r3 us-central1 us-central1-b"}
 	if !slices.Equal(got, want) || task.Status != portal.TaskSucceeded {
 		t.Fatalf("tries %v, want %v (%s)", got, want, task.Error)
+	}
+}
+
+// Out of L4 everywhere, as on 11/30: the limit lets the whole CLI list run,
+// northamerica-northeast2 included, and every try's security group goes.
+func TestGCPWholeListFitsTheLimit(t *testing.T) {
+	e, tb, _ := newExec()
+	e.Fallbacks = DefaultFallbacks
+	gcp := "gcp+us-central1+g2-standard-8"
+	for _, s := range DefaultFallbacks[gcp] {
+		region := strings.Split(s, "+")[1]
+		for _, z := range []string{"a", "b", "c"} {
+			tb.fail[s+"@"+region+"-"+z] = tumblebug.FailureZoneCapacity
+		}
+	}
+	r := createReq("", "")
+	r.Name, r.SpecID = "ai-svc-gcp-01", gcp
+	task := newTask(r)
+	e.CreateService(context.Background(), nil, r, task)
+	got := taskOf(task)
+	if got.Status != portal.TaskFailed || len(tb.added) != 15 || !strings.Contains(got.Error, "재고가 있는 후보를 찾지 못했습니다") {
+		t.Fatalf("five regions x three zones, then a clear failure: %d tries, %q", len(tb.added), got.Error)
+	}
+	if last := tb.added[14]; !strings.Contains(last.SpecID, "northamerica-northeast2") {
+		t.Errorf("the last region of the list should be tried: %s", last.SpecID)
+	}
+	sgs := 0
+	for _, c := range tb.controls {
+		if strings.HasPrefix(c, "sg:") {
+			sgs++
+		}
+	}
+	if sgs != 15 || len(tb.nodes) != 0 {
+		t.Errorf("every try's record and security group should go: %d groups, %d nodes left", sgs, len(tb.nodes))
 	}
 }

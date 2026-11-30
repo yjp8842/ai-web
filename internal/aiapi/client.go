@@ -238,6 +238,13 @@ func (c *Client) DeleteNode(ctx context.Context, ns, infra, node string) error {
 	return err
 }
 
+// DeleteNodeGroupSecurityGroup is DELETE …/node-groups/{group}/security-group,
+// which AI-API refuses (409) while the group has a node.
+func (c *Client) DeleteNodeGroupSecurityGroup(ctx context.Context, ns, infra, group string) error {
+	_, err := c.do(ctx, c.timeout*4, http.MethodDelete, infraPath(infra)+"/node-groups/"+url.PathEscape(group)+"/security-group", nsQuery(ns), nil, nil, tumblebug.ErrNotFound)
+	return err
+}
+
 // DeleteFailedNode is DELETE …/nodes/{node}?force=true, which AI-API allows
 // only on a node in Failed.
 func (c *Client) DeleteFailedNode(ctx context.Context, ns, infra, node string) error {
