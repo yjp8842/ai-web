@@ -69,11 +69,6 @@ export default function AppShell({ crumb, title, subtitle, actions, showTime, ch
             </NavLink>
           ))}
         </div>
-        <div className="nav-foot">
-          <span className="nav-label">연동 프레임워크</span>
-          <span>AI-Infra FW · 멀티클라우드 GPU-VM 관리</span>
-          <span>AI-App FW · 신규 서브모듈</span>
-        </div>
       </nav>
       <main className="main">
         <div className="topbar">

@@ -15,7 +15,6 @@
   --nav-muted: #8c9bb3;
   --nav-on: #1d2b42;
   --nav-hover: #17253a;
-  --nav-line: #1f2e45;
   --font: 'IBM Plex Sans KR', system-ui, -apple-system, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 }
@@ -157,21 +156,6 @@ input {
   color: #fff;
   font-weight: 600;
 }
-.nav-foot {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 14px 12px;
-  border: 1px solid var(--nav-line);
-  border-radius: 10px;
-  font-size: 11px;
-  color: #dce4f0;
-}
-.nav-foot .nav-label {
-  padding: 0;
-}
-
 .main {
   flex: 999 1 560px;
   min-width: 0;
@@ -1750,9 +1734,6 @@ input {
     position: static;
     height: auto;
     flex: none;
-  }
-  .nav-foot {
-    margin-top: 0;
   }
 }
 
