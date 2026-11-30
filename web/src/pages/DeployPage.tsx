@@ -109,7 +109,7 @@ export default function DeployPage() {
   // The catalog is always listed so models can be browsed first; the spec,
   // when chosen, adds the VRAM fit of each artifact.
   const runtimeFilter = runnableOnly ? runtime : undefined
-  const models = usePoll(async () => await api.models({ specId: spec?.id, runtimeId: runtimeFilter, q, deployable: true, limit: 100 }), 0, [spec?.id, runtimeFilter, q])
+  const models = usePoll(async () => await api.allModels({ specId: spec?.id, runtimeId: runtimeFilter, q, deployable: true }), 0, [spec?.id, runtimeFilter, q])
   const hasSpec = !!spec
   const browsing = !hasSpec || !runtime
   const task = usePoll(async () => (taskId ? (await api.task(taskId)).data : undefined), taskId ? 1500 : 0, [taskId])

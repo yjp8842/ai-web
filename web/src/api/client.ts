@@ -61,22 +61,41 @@ async function request<T>(method: string, path: string, body?: unknown, headers?
 
 const get = <T,>(path: string) => request<T>('GET', path)
 
+type ModelParams = { q?: string; specId?: string; runtimeId?: string; verified?: boolean; deployable?: boolean; limit?: number; offset?: number }
+
+function models(p: ModelParams) {
+  const qs = new URLSearchParams()
+  if (p.q) qs.set('q', p.q)
+  if (p.specId) qs.set('specId', p.specId)
+  if (p.runtimeId) qs.set('runtimeId', p.runtimeId)
+  if (p.verified !== undefined) qs.set('verified', String(p.verified))
+  if (p.deployable !== undefined) qs.set('deployable', String(p.deployable))
+  qs.set('limit', String(p.limit ?? 50))
+  if (p.offset) qs.set('offset', String(p.offset))
+  return get<Model[]>(`/catalog/models?${qs.toString()}`)
+}
+
+/** The whole filtered catalog: reads page after page (at most 1000 a call)
+ * until meta.total is reached. */
+async function allModels(p: Omit<ModelParams, 'limit' | 'offset'>) {
+  const first = await models({ ...p, limit: 1000 })
+  const data = [...first.data]
+  const total = first.meta.total ?? data.length
+  while (data.length < total) {
+    const next = await models({ ...p, limit: 1000, offset: data.length })
+    if (next.data.length === 0) break
+    data.push(...next.data)
+  }
+  return { data, meta: { ...first.meta, total, limit: data.length, offset: 0 } }
+}
+
 export const api = {
   status: () => get<Status>('/status'),
   connections: (provider?: string) => get<Connection[]>(`/connections${provider ? `?provider=${encodeURIComponent(provider)}` : ''}`),
   specs: () => get<SpecInfo[]>('/catalog/specs'),
   runtimes: () => get<Runtime[]>('/catalog/runtimes'),
-  models: (p: { q?: string; specId?: string; runtimeId?: string; verified?: boolean; deployable?: boolean; limit?: number; offset?: number }) => {
-    const qs = new URLSearchParams()
-    if (p.q) qs.set('q', p.q)
-    if (p.specId) qs.set('specId', p.specId)
-    if (p.runtimeId) qs.set('runtimeId', p.runtimeId)
-    if (p.verified !== undefined) qs.set('verified', String(p.verified))
-    if (p.deployable !== undefined) qs.set('deployable', String(p.deployable))
-    qs.set('limit', String(p.limit ?? 50))
-    if (p.offset) qs.set('offset', String(p.offset))
-    return get<Model[]>(`/catalog/models?${qs.toString()}`)
-  },
+  models,
+  allModels,
   apps: () => get<App[]>('/catalog/apps'),
   services: () => get<Service[]>('/services'),
   service: (id: string) => get<Service>(`/services/${encodeURIComponent(id)}`),
