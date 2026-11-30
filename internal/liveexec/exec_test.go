@@ -3,6 +3,7 @@ package liveexec
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -45,10 +46,15 @@ func (f *fakeTB) Nodes(context.Context, string) ([]tumblebug.Node, error) {
 	return out, nil
 }
 
-func (f *fakeTB) Node(_ context.Context, _, _, id string) (tumblebug.Node, error) {
+// Node answers like CB-Tumblebug's single-node read: without infraId, and
+// only under the infra the node belongs to.
+func (f *fakeTB) Node(_ context.Context, _, infra, id string) (tumblebug.Node, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	n, ok := f.nodes[id]
+	if ok && infra != n.InfraID {
+		return tumblebug.Node{}, tumblebug.ErrNotFound
+	}
 	if !ok {
 		return tumblebug.Node{}, tumblebug.ErrNotFound
 	}
@@ -63,7 +69,9 @@ func (f *fakeTB) Node(_ context.Context, _, _, id string) (tumblebug.Node, error
 	case n.Status == "Terminating":
 		n.Status, n.PublicIP = "Terminated", ""
 	}
-	return *n, nil
+	c := *n
+	c.InfraID = ""
+	return c, nil
 }
 
 func (f *fakeTB) ReviewNodeGroup(context.Context, string, string, tumblebug.NodeGroupReq) (tumblebug.NodeGroupReview, error) {
@@ -152,6 +160,9 @@ func (f *fakeAI) create(body any) (aiapp.Deployment, error) {
 	_ = json.Unmarshal(b, &req)
 	var parsed aiapp.NewDeployment
 	_ = json.Unmarshal(b, &parsed)
+	if len(parsed.Targets) == 0 || parsed.Targets[0].InfraID == "" {
+		return aiapp.Deployment{}, errors.New("targets[0].infraId required") // as AI-App answers
+	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.seq++

@@ -214,8 +214,13 @@ func (e *Executor) findNode(ctx context.Context, group string) (tumblebug.Node, 
 func (e *Executor) waitNode(ctx context.Context, n tumblebug.Node, status string, needIP bool) (tumblebug.Node, error) {
 	deadline := time.Now().Add(e.vmWait())
 	misses := 0
+	infra := n.InfraID
 	for {
-		cur, err := e.TB.Node(ctx, e.NS, n.InfraID, n.ID)
+		cur, err := e.TB.Node(ctx, e.NS, infra, n.ID)
+		if err == nil && cur.InfraID == "" {
+			// The deployment target needs it, and the next poll goes to the same infra.
+			cur.InfraID = infra
+		}
 		switch {
 		case err != nil:
 			if misses++; misses >= 5 {

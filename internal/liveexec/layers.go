@@ -103,6 +103,9 @@ func (e *Executor) vmAction(ctx context.Context, t *portal.Task, svc portal.Serv
 		t.Fail(portal.LayerVM, "VM 상태를 읽지 못했습니다: "+upstream.MessageOf(err))
 		return false
 	}
+	if n.InfraID == "" {
+		n.InfraID = svc.InfraID
+	}
 	if _, err := e.waitNode(ctx, n, want, action == "start"); err != nil {
 		t.Fail(portal.LayerVM, err.Error())
 		return false

@@ -211,6 +211,9 @@ func infraPath(infra string) string { return "/v1/infra/infras/" + url.PathEscap
 func (c *Client) Node(ctx context.Context, ns, infra, node string) (tumblebug.Node, error) {
 	var n tumblebug.Node
 	_, err := c.get(ctx, infraPath(infra)+"/nodes/"+url.PathEscape(node), nsQuery(ns), &n, tumblebug.ErrNotFound)
+	if err == nil && n.InfraID == "" {
+		n.InfraID = infra // an AI-API before the fix passed CB-Tumblebug's answer without it
+	}
 	return n, err
 }
 
