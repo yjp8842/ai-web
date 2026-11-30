@@ -424,3 +424,38 @@ func TestSpecsNoDuplicates(t *testing.T) {
 		t.Errorf("a spec of a node and of an image twice: %d, want %d", len(after), len(before))
 	}
 }
+
+// oneNode is a namespace with a single node.
+type oneNode struct {
+	tumblebug.Reader
+	n tumblebug.Node
+}
+
+func (o oneNode) Nodes(context.Context, string) ([]tumblebug.Node, error) {
+	return []tumblebug.Node{o.n}, nil
+}
+
+func TestServiceNameIsEnteredName(t *testing.T) {
+	w, err := mock.Load(fixtures.FS(), "gpu-vm")
+	if err != nil {
+		t.Fatal(err)
+	}
+	fit := portal.FitRule{VLLMMarginGiB: 4, OllamaMarginGiB: 1.5}
+	for _, tc := range []struct {
+		label, group, want string
+	}{
+		{portal.ManagedByPortal, "ai-svc-new-01", "ai-svc-new-01"}, // made by the portal: the entered name
+		{"gpu-vm-cli", "aws", "ai-svc-new-01-2"},                   // another organization's node: its ID
+	} {
+		n := tumblebug.Node{ID: "ai-svc-new-01-2", InfraID: "gpu-vm", NodeGroupID: tc.group, Status: "Running",
+			SpecID: "gcp+us-central1+g2-standard-8", Label: map[string]string{"managed-by": tc.label}}
+		p := portal.New(oneNode{w.TB(), n}, w.AI(), "gpu-vm", fit, &mockexec.Executor{W: w, Speed: 0.001}, "mock")
+		svc, err := p.Service(context.Background(), "gpu-vm~ai-svc-new-01-2")
+		if err != nil {
+			t.Fatalf("%s: %v", tc.label, err)
+		}
+		if svc.Name != tc.want || svc.NodeID != "ai-svc-new-01-2" {
+			t.Errorf("%s: name %q node %q, want name %q", tc.label, svc.Name, svc.NodeID, tc.want)
+		}
+	}
+}

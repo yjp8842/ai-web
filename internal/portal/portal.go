@@ -303,9 +303,19 @@ func nodePhase(d *aiapp.Deployment) string {
 	return ""
 }
 
+// serviceName is the name the screens show: for a node the portal made, the
+// name entered at creation (the node group; CB-Tumblebug names its node
+// <group>-<n>), otherwise the node ID.
+func serviceName(n tumblebug.Node) string {
+	if n.Label["managed-by"] == ManagedByPortal && n.NodeGroupID != "" {
+		return n.NodeGroupID
+	}
+	return n.ID
+}
+
 func (p *Portal) compose(ctx context.Context, s snapshot, n tumblebug.Node) Service {
 	svc := Service{
-		ID: ServiceID(n.InfraID, n.ID), Name: n.ID, NsID: p.NS, InfraID: n.InfraID, NodeID: n.ID,
+		ID: ServiceID(n.InfraID, n.ID), Name: serviceName(n), NsID: p.NS, InfraID: n.InfraID, NodeID: n.ID,
 		CSP: providerOf(n), Region: n.Region.Region, Zone: n.Region.Zone,
 		PublicIP: n.PublicIP, PrivateIP: n.PrivateIP, CreatedAt: n.CreatedTime,
 		ManagedBy: n.Label["managed-by"], Spec: p.SpecInfo(ctx, n.SpecID),
