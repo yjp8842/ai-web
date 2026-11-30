@@ -69,10 +69,19 @@ func main() {
 			log.Error("images file", "path", cfg.ImagesFile, "err", err)
 			os.Exit(2)
 		}
-		exec := &liveexec.Executor{TB: c, AI: c, NS: cfg.Namespace, InfraID: cfg.InfraID, Images: images, RootDiskGiB: cfg.RootDiskGiB}
+		fallbacks, err := liveexec.LoadFallbacks(cfg.FallbacksFile)
+		if err != nil {
+			log.Error("fallbacks file", "path", cfg.FallbacksFile, "err", err)
+			os.Exit(2)
+		}
+		exec := &liveexec.Executor{TB: c, AI: c, NS: cfg.Namespace, InfraID: cfg.InfraID, RootDiskGiB: cfg.RootDiskGiB,
+			Images: liveexec.WithFallbackImages(images, fallbacks), Fallbacks: fallbacks}
 		p = portal.New(c, c, cfg.Namespace, fit, exec, string(cfg.Mode))
+		// The list offers the specs with their own image; a fallback shows up
+		// once a node of it exists.
 		p.SpecIDs = slices.Sorted(maps.Keys(images))
-		log.Info("using AI-API", "url", cfg.AIAPIURL, "infra", cfg.InfraID, "images", len(images))
+		p.Fallbacks = fallbacks
+		log.Info("using AI-API", "url", cfg.AIAPIURL, "infra", cfg.InfraID, "images", len(images), "fallbacks", len(fallbacks))
 	}
 
 	apiSrv := &api.Server{P: p, Log: log}

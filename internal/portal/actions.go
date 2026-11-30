@@ -45,7 +45,7 @@ func (p *Portal) Validate(ctx context.Context, r *CreateRequest) error {
 		return err
 	}
 	for _, n := range nodes {
-		if n.ID == r.Name || n.InfraID == r.Name || n.NodeGroupID == r.Name {
+		if n.ID == r.Name || n.InfraID == r.Name || n.NodeGroupID == r.Name || n.Label[LabelServiceName] == r.Name {
 			return &ConflictError{Msg: "같은 이름의 VM이 이미 있습니다: " + r.Name}
 		}
 	}

@@ -62,6 +62,8 @@ type SpecInfo struct {
 	GPU          *GPU    `json:"gpu,omitempty"`
 	CostPerHour  float64 `json:"costPerHour"`
 	Availability string  `json:"availability"`
+	// Fallbacks are the spec IDs tried in order when this one is out of stock.
+	Fallbacks []string `json:"fallbacks,omitempty"`
 }
 
 type Layer struct {

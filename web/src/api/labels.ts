@@ -34,6 +34,7 @@ export const PHASE_LABEL: Record<string, string> = {
   terminating: 'VM 종료 대기',
   deleting: 'VM 기록 삭제',
   creating: 'VM 생성 · Running 대기',
+  'cleaning-failed': '재고 없음 · 실패한 노드 기록 정리',
   'reading-node': '노드 확인',
   staging: '배포 파일 준비',
   'checking-ssh': 'SSH 접속 확인',
@@ -51,6 +52,18 @@ export const CSP_LABEL: Record<string, string> = { aws: 'AWS', azure: 'Azure', g
 
 export function cspLabel(p: string): string {
   return CSP_LABEL[p.toLowerCase()] ?? p.toUpperCase()
+}
+
+/** The fallback specs as short words: the name when only it changes
+ * (g6.4xlarge), the region when only it changes (us-west4). */
+export function fallbackChain(s: { region: string; name: string; fallbacks?: string[] }): string {
+  return (s.fallbacks ?? [])
+    .map((id) => {
+      const [, region = '', name = id] = id.split('+')
+      if (region === s.region) return name
+      return name === s.name ? region : `${name} (${region})`
+    })
+    .join(' → ')
 }
 
 /** Tumblebug createdTime has no zone; the design assumes UTC. */

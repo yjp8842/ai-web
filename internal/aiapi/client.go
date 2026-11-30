@@ -238,6 +238,18 @@ func (c *Client) DeleteNode(ctx context.Context, ns, infra, node string) error {
 	return err
 }
 
+// DeleteFailedNode is DELETE …/nodes/{node}?force=true, which AI-API allows
+// only on a node in Failed.
+func (c *Client) DeleteFailedNode(ctx context.Context, ns, infra, node string) error {
+	q := nsQuery(ns)
+	if q == nil {
+		q = url.Values{}
+	}
+	q.Set("force", "true")
+	_, err := c.do(ctx, c.timeout*4, http.MethodDelete, infraPath(infra)+"/nodes/"+url.PathEscape(node), q, nil, nil, tumblebug.ErrNotFound)
+	return err
+}
+
 // ---- aiapp.Reader / Writer ----
 
 func (c *Client) Status(ctx context.Context) (aiapp.Status, error) {

@@ -34,6 +34,8 @@ export interface SpecInfo {
   gpu?: GPU
   costPerHour: number
   availability: string
+  /** Spec IDs tried in order when this one is out of stock in every zone. */
+  fallbacks?: string[]
 }
 
 export interface Layer {

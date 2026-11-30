@@ -18,6 +18,12 @@ import (
 // ManagedByPortal is the label value the portal puts on infra it creates.
 const ManagedByPortal = "ai-mcmp-portal"
 
+// LabelServiceName is the label that keeps the name entered at creation. The
+// node group name can differ from it: a creation that retries in another
+// zone or spec makes a new node group (name-r2, ...). The key and values use
+// only lowercase letters, digits and '-', which GCP labels also accept.
+const LabelServiceName = "aimcmp-service-name"
+
 // Executor performs the actions that change state. Mock mode has one that
 // changes the in-memory world; live mode has none in the first phase.
 type Executor interface {
@@ -38,6 +44,9 @@ type Portal struct {
 	// SpecIDs are the specs the executor can create (those with an image),
 	// offered even when the namespace has no node of that spec yet.
 	SpecIDs []string
+	// Fallbacks are the specs a creation tries, in order, when the chosen
+	// one is out of stock (shown with the spec).
+	Fallbacks map[string][]string
 
 	Tasks *TaskStore
 
@@ -304,11 +313,17 @@ func nodePhase(d *aiapp.Deployment) string {
 }
 
 // serviceName is the name the screens show: for a node the portal made, the
-// name entered at creation (the node group; CB-Tumblebug names its node
-// <group>-<n>), otherwise the node ID.
+// name entered at creation (its LabelServiceName, or for nodes made before
+// that label the node group; CB-Tumblebug names its node <group>-<n>),
+// otherwise the node ID.
 func serviceName(n tumblebug.Node) string {
-	if n.Label["managed-by"] == ManagedByPortal && n.NodeGroupID != "" {
-		return n.NodeGroupID
+	if n.Label["managed-by"] == ManagedByPortal {
+		if name := n.Label[LabelServiceName]; name != "" {
+			return name
+		}
+		if n.NodeGroupID != "" {
+			return n.NodeGroupID
+		}
 	}
 	return n.ID
 }
@@ -554,7 +569,9 @@ func (p *Portal) Specs(ctx context.Context) ([]SpecInfo, error) {
 			continue
 		}
 		if s != nil && s.GPU != nil {
-			out = append(out, *s)
+			si := *s
+			si.Fallbacks = p.Fallbacks[id]
+			out = append(out, si)
 		}
 	}
 	// Every lookup failed: say so instead of showing an empty list.

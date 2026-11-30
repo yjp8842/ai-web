@@ -3,6 +3,7 @@ package portal_test
 import (
 	"context"
 	"errors"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -448,13 +449,18 @@ func TestServiceNameIsEnteredName(t *testing.T) {
 	}
 	fit := portal.FitRule{VLLMMarginGiB: 4, OllamaMarginGiB: 1.5}
 	for _, tc := range []struct {
-		label, group, want string
+		label, name, group, want string
 	}{
-		{portal.ManagedByPortal, "ai-svc-new-01", "ai-svc-new-01"}, // made by the portal: the entered name
-		{"gpu-vm-cli", "aws", "ai-svc-new-01-2"},                   // another organization's node: its ID
+		{portal.ManagedByPortal, "", "ai-svc-new-01", "ai-svc-new-01"},                 // made by the portal before the name label: the node group
+		{portal.ManagedByPortal, "ai-svc-new-01", "ai-svc-new-01-r3", "ai-svc-new-01"}, // made on a retry: the name label
+		{"gpu-vm-cli", "", "aws", "ai-svc-new-01-2"},                                   // another organization's node: its ID
 	} {
+		label := map[string]string{"managed-by": tc.label}
+		if tc.name != "" {
+			label[portal.LabelServiceName] = tc.name
+		}
 		n := tumblebug.Node{ID: "ai-svc-new-01-2", InfraID: "gpu-vm", NodeGroupID: tc.group, Status: "Running",
-			SpecID: "gcp+us-central1+g2-standard-8", Label: map[string]string{"managed-by": tc.label}}
+			SpecID: "gcp+us-central1+g2-standard-8", Label: label}
 		p := portal.New(oneNode{w.TB(), n}, w.AI(), "gpu-vm", fit, &mockexec.Executor{W: w, Speed: 0.001}, "mock")
 		svc, err := p.Service(context.Background(), "gpu-vm~ai-svc-new-01-2")
 		if err != nil {
@@ -463,5 +469,24 @@ func TestServiceNameIsEnteredName(t *testing.T) {
 		if svc.Name != tc.want || svc.NodeID != "ai-svc-new-01-2" {
 			t.Errorf("%s: name %q node %q, want name %q", tc.label, svc.Name, svc.NodeID, tc.want)
 		}
+	}
+}
+
+func TestSpecsCarryFallbacksAndNameIsTaken(t *testing.T) {
+	w, err := mock.Load(fixtures.FS(), "gpu-vm")
+	if err != nil {
+		t.Fatal(err)
+	}
+	n := tumblebug.Node{ID: "svc-x-r2-1", InfraID: "gpu-vm", NodeGroupID: "svc-x-r2", Status: "Running", SpecID: "aws+us-east-1+g6.2xlarge",
+		Label: map[string]string{"managed-by": portal.ManagedByPortal, portal.LabelServiceName: "svc-x"}}
+	p := portal.New(oneNode{w.TB(), n}, w.AI(), "gpu-vm", portal.FitRule{VLLMMarginGiB: 4, OllamaMarginGiB: 1.5}, &mockexec.Executor{W: w, Speed: 0.001}, "mock")
+	p.Fallbacks = map[string][]string{"aws+us-east-1+g6.2xlarge": {"aws+us-east-1+g6.4xlarge"}}
+	specs, err := p.Specs(context.Background())
+	if err != nil || len(specs) != 1 || !slices.Equal(specs[0].Fallbacks, []string{"aws+us-east-1+g6.4xlarge"}) {
+		t.Fatalf("the spec should carry its fallbacks: %+v %v", specs, err)
+	}
+	r := portal.CreateRequest{Name: "svc-x", SpecID: "aws+us-east-1+g6.2xlarge", ModelID: "qwen3-vl-8b", ArtifactID: "ollama-gguf", RuntimeID: "ollama"}
+	if err := p.Validate(context.Background(), &r); !isConflict(err) {
+		t.Errorf("a name kept in the label is taken, got %v", err)
 	}
 }

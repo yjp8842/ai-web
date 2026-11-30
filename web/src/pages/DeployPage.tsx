@@ -7,7 +7,7 @@ import Notice from '../components/Notice'
 import { isFakeModel, src } from '../components/Source'
 import TaskSteps from '../components/TaskSteps'
 import { api, errorText } from '../api/client'
-import { FIT_LABEL, cspLabel, fitBadge } from '../api/labels'
+import { FIT_LABEL, cspLabel, fallbackChain, fitBadge } from '../api/labels'
 import type { App, Fit, FitResult, Model, SpecInfo, Step } from '../api/types'
 import { usePoll } from '../api/usePoll'
 
@@ -311,6 +311,7 @@ export default function DeployPage() {
                       {s.vCPU} vCPU · {s.memoryGiB} GiB · ${s.costPerHour}/h · {s.region}
                     </span>
                     {s.availability !== 'Available' && <Badge kind="tight">{s.availability}</Badge>}
+                    {!!s.fallbacks?.length && <span className="cap">재고 없으면 다른 zone, 그다음 {fallbackChain(s)}</span>}
                   </button>
                 ))}
               </div>

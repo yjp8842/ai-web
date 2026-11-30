@@ -73,6 +73,31 @@ type Node struct {
 	Label            map[string]string `json:"label"`
 	Image            NodeImage         `json:"image"`
 	RootDiskSize     any               `json:"rootDiskSize"`
+	// SystemMessage is CB-Tumblebug's last message for the node, such as
+	// why its creation failed.
+	SystemMessage string `json:"systemMessage,omitempty"`
+	// Failure is set on a node whose creation failed (status Failed).
+	Failure *ProvisioningFailure `json:"failure,omitempty"`
+}
+
+// Failure classes of a node creation (model.ProvisioningFailure.Class,
+// CB-Tumblebug 0.13.8). Retry logic branches on the class, not the
+// CSP-native message (AWS InsufficientInstanceCapacity, GCP STOCKOUT, ...).
+const (
+	FailureZoneCapacity   = "ZoneCapacity"   // out of stock in that zone; another zone may work
+	FailureRegionCapacity = "RegionCapacity" // out of stock across the region
+	FailureAccountQuota   = "AccountQuota"   // account limit; every zone hits it
+)
+
+// ProvisioningFailure is the classified form of one node-creation failure.
+type ProvisioningFailure struct {
+	Class          string   `json:"class"`
+	Retryable      bool     `json:"retryable"`
+	RetryHint      string   `json:"retryHint,omitempty"`
+	CSPErrorCode   string   `json:"cspErrorCode,omitempty"`
+	AttemptedZone  string   `json:"attemptedZone,omitempty"`
+	SuggestedZones []string `json:"suggestedZones,omitempty"`
+	Message        string   `json:"message,omitempty"`
 }
 
 type Spec struct {
@@ -88,6 +113,11 @@ type Spec struct {
 	AcceleratorMemoryGB float64 `json:"acceleratorMemoryGB"`
 	CostPerHour         float64 `json:"costPerHour"`
 	AvailabilityStatus  string  `json:"availabilityStatus"`
+	// AvailabilityReason says why the status is not Available (quota, stock).
+	AvailabilityReason string `json:"availabilityReason,omitempty"`
+	// AvailableZones are the zones of the region that offer the spec.
+	AvailableZones   []string `json:"availableZones,omitempty"`
+	UnavailableZones []string `json:"unavailableZones,omitempty"`
 }
 
 // Reader is everything the portal reads from Tumblebug.

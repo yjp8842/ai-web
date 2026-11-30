@@ -187,8 +187,17 @@ func (e *Executor) DeleteService(ctx context.Context, _ *portal.Portal, svc port
 }
 
 // deleteVM terminates the node, waits until CB-Tumblebug reports it
-// Terminated (or gone), then deletes the record so it leaves every list.
+// Terminated (or gone), then deletes the record so it leaves every list. A
+// node whose creation failed has no VM to terminate: its record is removed.
 func (e *Executor) deleteVM(ctx context.Context, t *portal.Task, svc portal.Service) bool {
+	if n, err := e.TB.Node(ctx, e.NS, svc.InfraID, svc.NodeID); err == nil && n.Status == "Failed" {
+		t.Progress(portal.LayerVM, "deleting", "", "")
+		if err := e.TB.DeleteFailedNode(ctx, e.NS, svc.InfraID, svc.NodeID); err != nil && !errors.Is(err, tumblebug.ErrNotFound) {
+			t.Fail(portal.LayerVM, "생성에 실패한 VM의 기록을 지우지 못했습니다: "+upstream.MessageOf(err))
+			return false
+		}
+		return true
+	}
 	err := e.TB.ControlNode(ctx, e.NS, svc.InfraID, svc.NodeID, "terminate")
 	if err != nil && !errors.Is(err, tumblebug.ErrNotFound) {
 		t.Fail(portal.LayerVM, "VM 종료 요청 실패: "+upstream.MessageOf(err))

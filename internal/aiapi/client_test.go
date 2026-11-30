@@ -115,3 +115,26 @@ func TestClient(t *testing.T) {
 		t.Errorf("a failing framework should name it: %v", err)
 	}
 }
+
+// A failed node's record goes with force=true (and the node's own ns);
+// a plain delete does not send it.
+func TestDeleteFailedNodeSendsForce(t *testing.T) {
+	var seen []string
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		seen = append(seen, r.Method+" "+r.URL.Path+"?"+r.URL.Query().Encode())
+		_, _ = w.Write([]byte(`{"data":{"nodeId":"svc-a-1"},"meta":{"traceId":"t"},"error":null}`))
+	}))
+	defer s.Close()
+	c := aiapi.NewClient(s.URL, 5*time.Second)
+	ctx := context.Background()
+	if err := c.DeleteNode(ctx, "gpu-vm", "gpu-vm", "svc-a-1"); err != nil {
+		t.Fatal(err)
+	}
+	if err := c.DeleteFailedNode(ctx, "gpu-vm", "gpu-vm", "svc-a-1"); err != nil {
+		t.Fatal(err)
+	}
+	want := "DELETE /v1/infra/infras/gpu-vm/nodes/svc-a-1?ns=gpu-vm\nDELETE /v1/infra/infras/gpu-vm/nodes/svc-a-1?force=true&ns=gpu-vm"
+	if got := strings.Join(seen, "\n"); got != want {
+		t.Errorf("calls:\n%s", got)
+	}
+}

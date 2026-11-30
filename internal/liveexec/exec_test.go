@@ -26,15 +26,37 @@ type fakeTB struct {
 	added     []tumblebug.NodeGroupReq
 	controls  []string
 	ip        string
+	// fail makes a creation fail with a CB-Tumblebug failure class, keyed
+	// "specId@zone" (that zone) or "specId" (every zone).
+	fail map[string]string
+	// specs overrides the spec records (availability); others are Available
+	// in three zones.
+	specs map[string]tumblebug.Spec
 }
 
 func newTB() *fakeTB {
-	return &fakeTB{nodes: map[string]*tumblebug.Node{}, reads: map[string]int{}, canCreate: true, ip: "203.0.113.10"}
+	return &fakeTB{nodes: map[string]*tumblebug.Node{}, reads: map[string]int{}, canCreate: true, ip: "203.0.113.10",
+		fail: map[string]string{}, specs: map[string]tumblebug.Spec{}}
 }
 
 func (f *fakeTB) Readyz(context.Context) (tumblebug.Readyz, error)            { return tumblebug.Readyz{}, nil }
 func (f *fakeTB) ConnConfigs(context.Context) ([]tumblebug.ConnConfig, error) { return nil, nil }
-func (f *fakeTB) Spec(context.Context, string) (tumblebug.Spec, error)        { return tumblebug.Spec{}, nil }
+
+func (f *fakeTB) Spec(_ context.Context, id string) (tumblebug.Spec, error) {
+	if s, ok := f.specs[id]; ok {
+		return s, nil
+	}
+	p := strings.Split(id, "+")
+	if len(p) != 3 {
+		return tumblebug.Spec{}, tumblebug.ErrNotFound
+	}
+	sep := ""
+	if p[0] == "gcp" {
+		sep = "-"
+	}
+	return tumblebug.Spec{ID: id, ProviderName: p[0], RegionName: p[1], CSPSpecName: p[2], AvailabilityStatus: "Available",
+		AvailableZones: []string{p[1] + sep + "a", p[1] + sep + "b", p[1] + sep + "c"}}, nil
+}
 
 func (f *fakeTB) Nodes(context.Context, string) ([]tumblebug.Node, error) {
 	f.mu.Lock()
@@ -81,12 +103,46 @@ func (f *fakeTB) ReviewNodeGroup(context.Context, string, string, tumblebug.Node
 	return tumblebug.NodeGroupReview{CanCreate: true, Status: "Ready"}, nil
 }
 
-func (f *fakeTB) AddNodeGroup(_ context.Context, _, infra string, r tumblebug.NodeGroupReq) error {
+// AddNodeGroup places the node in the request's zone, or in the first zone
+// that offers the spec, as CB-Tumblebug does. A stock-out leaves the node
+// Failed with its failure record and fails the call.
+func (f *fakeTB) AddNodeGroup(ctx context.Context, _, infra string, r tumblebug.NodeGroupReq) error {
+	sp, _ := f.Spec(ctx, r.SpecID)
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.added = append(f.added, r)
+	zone := r.Zone
+	if zone == "" && len(sp.AvailableZones) > 0 {
+		zone = sp.AvailableZones[0]
+	}
 	id := r.Name + "-1"
-	f.nodes[id] = &tumblebug.Node{ID: id, Name: id, InfraID: infra, NodeGroupID: r.Name, Status: "Creating", CSPSpecName: "g6.2xlarge", Label: r.Label}
+	n := &tumblebug.Node{ID: id, Name: id, InfraID: infra, NodeGroupID: r.Name, Status: "Creating", SpecID: r.SpecID,
+		CSPSpecName: sp.CSPSpecName, Label: r.Label, Region: tumblebug.NodeRegion{Region: sp.RegionName, Zone: zone}}
+	f.nodes[id] = n
+	class := f.fail[r.SpecID+"@"+zone]
+	if class == "" {
+		class = f.fail[r.SpecID]
+	}
+	if class != "" {
+		n.Status, n.SystemMessage = "Failed", class+" in "+zone
+		n.Failure = &tumblebug.ProvisioningFailure{Class: class, AttemptedZone: zone, Message: class + " in " + zone}
+		return errors.New("VM " + id + ": " + class)
+	}
+	return nil
+}
+
+func (f *fakeTB) DeleteFailedNode(_ context.Context, _, _, node string) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	n, ok := f.nodes[node]
+	if !ok {
+		return tumblebug.ErrNotFound
+	}
+	if n.Status != "Failed" {
+		return errors.New("force delete of a node that is " + n.Status)
+	}
+	delete(f.nodes, node)
+	f.controls = append(f.controls, node+":delete-failed")
 	return nil
 }
 

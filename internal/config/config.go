@@ -38,6 +38,9 @@ type Config struct {
 	// ImagesFile is an optional JSON file {specId: imageId} that adds to or
 	// replaces the built-in default images.
 	ImagesFile string
+	// FallbacksFile is an optional JSON file {specId: [specId, ...]} that adds
+	// to or replaces the built-in fallback specs (tried when out of stock).
+	FallbacksFile string
 	// RootDiskGiB is the root disk of a new node.
 	RootDiskGiB int
 
@@ -72,14 +75,15 @@ func envFloat(key string, def float64) (float64, error) {
 // Load reads the configuration and validates it.
 func Load() (Config, error) {
 	c := Config{
-		Addr:        env("BFF_ADDR", ":8080"),
-		Mode:        Mode(env("BFF_MODE", string(ModeAPI))),
-		WebDir:      env("BFF_WEB_DIR", ""),
-		FixturesDir: env("BFF_FIXTURES_DIR", ""), // empty: use the fixtures built into the binary
-		Namespace:   env("NS_ID", "gpu-vm"),
-		AIAPIURL:    env("AIAPI_URL", "http://localhost:8081"),
-		InfraID:     env("BFF_INFRA_ID", "gpu-vm"),
-		ImagesFile:  env("BFF_IMAGES_FILE", ""),
+		Addr:          env("BFF_ADDR", ":8080"),
+		Mode:          Mode(env("BFF_MODE", string(ModeAPI))),
+		WebDir:        env("BFF_WEB_DIR", ""),
+		FixturesDir:   env("BFF_FIXTURES_DIR", ""), // empty: use the fixtures built into the binary
+		Namespace:     env("NS_ID", "gpu-vm"),
+		AIAPIURL:      env("AIAPI_URL", "http://localhost:8081"),
+		InfraID:       env("BFF_INFRA_ID", "gpu-vm"),
+		ImagesFile:    env("BFF_IMAGES_FILE", ""),
+		FallbacksFile: env("BFF_FALLBACKS_FILE", ""),
 	}
 	if c.Mode == "live" { // the name before AI-API was split out
 		c.Mode = ModeAPI

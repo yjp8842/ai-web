@@ -6,7 +6,8 @@
 // A service creation runs the steps the portal prepared (portal.CreateSteps):
 //
 //  1. GPU-VM: nodeGroupDynamicReview, then nodeGroupDynamic on the existing
-//     infra, then wait until the node runs with an IP.
+//     infra, then wait until the node runs with an IP. Out of stock, it
+//     tries the region's other zones, then the spec's fallbacks (vm.go).
 //  2. and 3. Runtime and Model: one AI-App inference deployment, its phases
 //     split between the two steps (portal.InferenceStep).
 //  4. AI-App (when chosen): env built from the inference endpoint, one AI-App
@@ -19,7 +20,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"strings"
 	"time"
 
 	"ai-web/internal/aiapp"
@@ -56,6 +56,9 @@ type Executor struct {
 	InfraID string
 	// Images maps a spec ID to the image a new node gets.
 	Images map[string]string
+	// Fallbacks maps a spec ID to the specs tried in order when it is out of
+	// stock in every zone of its region (DefaultFallbacks).
+	Fallbacks map[string][]string
 	// RootDiskGiB is the root disk of a new node (the integration VM uses 128).
 	RootDiskGiB int
 
@@ -131,61 +134,6 @@ func (e *Executor) CreateService(ctx context.Context, _ *portal.Portal, r portal
 		t.Done(portal.LayerApp, e.appURL(ctx, target, r.AppName))
 	}
 	t.Succeed()
-}
-
-// createVM reviews and adds the node, then waits until it runs with an IP.
-func (e *Executor) createVM(ctx context.Context, r portal.CreateRequest, t *portal.Task) (tumblebug.Node, bool) {
-	t.Begin(portal.LayerVM, "")
-	image := e.Images[r.SpecID]
-	if image == "" {
-		t.Fail(portal.LayerVM, "이 GPU 스펙의 기본 이미지가 설정되어 있지 않습니다: "+r.SpecID)
-		return tumblebug.Node{}, false
-	}
-	req := tumblebug.NodeGroupReq{
-		Name: r.Name, SpecID: r.SpecID, ImageID: image, NodeGroupSize: 1, RootDiskSize: e.RootDiskGiB,
-		Description: r.Description, Label: map[string]string{"managed-by": portal.ManagedByPortal},
-	}
-
-	t.Progress(portal.LayerVM, "reviewing", "", "")
-	rv, err := e.TB.ReviewNodeGroup(ctx, e.NS, e.InfraID, req)
-	if err != nil {
-		t.Fail(portal.LayerVM, "사전 검토 실패: "+upstream.MessageOf(err))
-		return tumblebug.Node{}, false
-	}
-	if !rv.CanCreate {
-		t.Fail(portal.LayerVM, "사전 검토에서 만들 수 없다고 답했습니다: "+reviewReason(rv))
-		return tumblebug.Node{}, false
-	}
-
-	t.Progress(portal.LayerVM, "creating", "", "")
-	if err := e.TB.AddNodeGroup(ctx, e.NS, e.InfraID, req); err != nil {
-		t.Fail(portal.LayerVM, "VM 생성 실패: "+upstream.MessageOf(err))
-		return tumblebug.Node{}, false
-	}
-	node, err := e.findNode(ctx, r.Name)
-	if err != nil {
-		t.Fail(portal.LayerVM, "만든 노드를 찾지 못했습니다: "+upstream.MessageOf(err))
-		return tumblebug.Node{}, false
-	}
-	t.SetService(portal.ServiceID(node.InfraID, node.ID))
-	node, err = e.waitNode(ctx, node, "Running", true)
-	if err != nil {
-		t.Fail(portal.LayerVM, err.Error())
-		return node, false
-	}
-	t.Done(portal.LayerVM, node.CSPSpecName+" · "+node.PublicIP)
-	return node, true
-}
-
-func reviewReason(rv tumblebug.NodeGroupReview) string {
-	parts := append([]string{}, rv.Errors...)
-	if len(parts) == 0 && rv.Message != "" {
-		parts = append(parts, rv.Message)
-	}
-	if len(parts) == 0 {
-		parts = append(parts, rv.Status)
-	}
-	return strings.Join(parts, "; ")
 }
 
 // findNode returns the node of the new node group (its first node, name-1).
