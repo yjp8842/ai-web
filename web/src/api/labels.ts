@@ -58,3 +58,32 @@ export function fmtCreated(t?: string): string {
   if (!t) return '—'
   return t.slice(0, 10)
 }
+
+const LAYER_LABEL: Record<string, string> = { vm: 'GPU-VM', inference: '추론 서비스', app: 'AI-App', all: '전체' }
+const ACTION_LABEL: Record<string, string> = { start: '기동', stop: '중지' }
+
+/** What a task did: 서비스 배포, 서비스 삭제, or a layer start or stop (app-stop, all-start). */
+export function taskLabel(kind: string): string {
+  if (kind === 'create') return '서비스 배포'
+  if (kind === 'delete') return '서비스 삭제'
+  const [layer, action] = kind.split('-')
+  return LAYER_LABEL[layer] && ACTION_LABEL[action] ? `${LAYER_LABEL[layer]} ${ACTION_LABEL[action]}` : kind
+}
+
+/** Milliseconds of an RFC 3339 time, or of a Tumblebug createdTime, which has no zone and is UTC. */
+export function parseTime(t?: string): number | undefined {
+  if (!t) return undefined
+  const iso = /[zZ]$|[+-]\d\d:?\d\d$/.test(t) ? t : `${t.replace(' ', 'T')}Z`
+  const ms = Date.parse(iso)
+  return Number.isNaN(ms) ? undefined : ms
+}
+
+export function fmtDur(sec: number, withSeconds = true): string {
+  const s = Math.max(0, Math.round(sec))
+  if (s < 60) return withSeconds ? `${s}초` : '1분 미만'
+  const m = Math.floor(s / 60)
+  if (m < 60) return withSeconds && s % 60 ? `${m}분 ${s % 60}초` : `${m}분`
+  const h = Math.floor(m / 60)
+  if (h < 24) return m % 60 ? `${h}시간 ${m % 60}분` : `${h}시간`
+  return h % 24 ? `${Math.floor(h / 24)}일 ${h % 24}시간` : `${Math.floor(h / 24)}일`
+}

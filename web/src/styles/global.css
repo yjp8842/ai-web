@@ -1259,12 +1259,102 @@ input {
   flex-direction: column;
   overflow: hidden;
 }
+/* The bottom of the layer card: the latest task's step times. Kept short so
+   the card ends near the side column's own height. */
+.svc-foot {
+  /* takes what is left of the card's height, its content centred */
+  flex: 1 0 auto;
+  justify-content: center;
+  border-top: 1px solid var(--line);
+  background: #fafbfc;
+  padding: 10px 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.foot-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+}
+.foot-title {
+  font-size: 12px;
+  font-weight: 600;
+}
+.tl-bar {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--line-2);
+}
+.tl-seg {
+  min-width: 3px;
+}
+.tl-vm {
+  background: #3b82f6;
+}
+.tl-runtime,
+.tl-inference {
+  background: #8b5cf6;
+}
+.tl-model {
+  background: #14b8a6;
+}
+.tl-app {
+  background: #f59e0b;
+}
+.tl-st-busy {
+  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.4) 0 4px, transparent 4px 8px);
+}
+.tl-st-failed {
+  background: #dc2626;
+}
+.tl-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 11px;
+}
+.tl-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.tl-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  flex: none;
+}
+.tl-name {
+  color: var(--muted);
+}
+.tl-dur {
+  font-weight: 600;
+  color: var(--ink);
+}
+.tl-failed .tl-dur {
+  color: #b91c1c;
+}
 .svc-side {
   flex: 1 1 340px;
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+/* whichever column is shorter fills to the other's height: the layer card
+   through its footer, the side column through its last card */
+.svc-side > .card:last-child {
+  flex-grow: 1;
 }
 .svc-main-head {
   padding: 18px 20px;

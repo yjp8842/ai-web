@@ -7,8 +7,9 @@ import Notice from '../components/Notice'
 import { isFakeService, src } from '../components/Source'
 import TaskSteps from '../components/TaskSteps'
 import AppConnect from '../components/AppConnect'
+import ServiceFoot from '../components/ServiceFoot'
 import { api, errorText } from '../api/client'
-import { PHASE_LABEL, STATUS_LABEL, overallBadge, statusBadge } from '../api/labels'
+import { PHASE_LABEL, STATUS_LABEL, overallBadge, statusBadge, taskLabel } from '../api/labels'
 import type { Layer, LayerKey, Service } from '../api/types'
 import { usePoll } from '../api/usePoll'
 
@@ -18,7 +19,6 @@ const PlusIcon = () => (
   </svg>
 )
 
-const KIND_LABEL: Record<string, string> = { create: '서비스 배포', delete: '서비스 삭제' }
 const PORTAL = 'ai-mcmp-portal'
 
 const FW: Record<LayerKey, string> = { vm: 'AI-Infra FW', inference: 'AI-App FW', app: 'AI-App FW' }
@@ -218,7 +218,7 @@ export default function ServicePage() {
         <section className="card sec" aria-label="진행 중인 작업" style={{ gap: 4 }} {...src('fake', '시뮬레이션')}>
           <div className="prog-head">
             <h2 className="h2" style={{ fontSize: 14 }}>
-              작업 · {KIND_LABEL[task.data.kind] ?? task.data.kind}
+              작업 · {taskLabel(task.data.kind)}
             </h2>
             <span className="cap">{task.data.status === 'running' ? '진행 중' : task.data.status === 'succeeded' ? '완료' : '실패'}</span>
           </div>
@@ -307,6 +307,7 @@ export default function ServicePage() {
               })}
             </div>
           </div>
+          <ServiceFoot tasks={svcTasks.data} />
         </section>
 
         <div className="svc-side">
