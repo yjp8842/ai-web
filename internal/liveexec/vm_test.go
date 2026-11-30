@@ -2,6 +2,7 @@ package liveexec
 
 import (
 	"context"
+	"maps"
 	"slices"
 	"strings"
 	"testing"
@@ -184,27 +185,38 @@ func TestRetryNameSkipsAnotherService(t *testing.T) {
 	}
 }
 
-// 11/30 on GCP: us-central1-a was out of L4. The next try goes to another
-// zone of us-central1 before any other region. (CB-Tumblebug named that
-// failed node <group>-2; findNode goes by the node group, not the suffix.)
-func TestGCPZoneStockOutLikeNov30(t *testing.T) {
-	e, tb, _ := newExec()
-	e.Fallbacks = DefaultFallbacks
+// GCP goes by region in the ETRI CLI's order, us-west4 before the chosen
+// us-central1. On 11/30 us-central1-a was out of L4: once us-west4 is out
+// too, us-central1 is tried, and its other zone after a. (CB-Tumblebug named
+// that failed node <group>-2; findNode goes by the node group, not the suffix.)
+func TestGCPOrderLikeTheCLI(t *testing.T) {
 	gcp := "gcp+us-central1+g2-standard-8"
-	tb.fail[gcp+"@us-central1-a"] = tumblebug.FailureZoneCapacity
-	r := createReq("langflow", "pw-secret-1")
-	r.Name, r.SpecID = "ai-svc-gcp-01", gcp
-	task := newTask(r)
-	e.CreateService(context.Background(), nil, r, task)
-	got := taskOf(task)
-	if got.Status != portal.TaskSucceeded {
-		t.Fatalf("task %s: %s", got.Status, got.Error)
+	run := func(fail map[string]string) ([]string, portal.Task) {
+		e, tb, _ := newExec()
+		e.Fallbacks = DefaultFallbacks
+		maps.Copy(tb.fail, fail)
+		r := createReq("langflow", "pw-secret-1")
+		r.Name, r.SpecID = "ai-svc-gcp-01", gcp
+		task := newTask(r)
+		e.CreateService(context.Background(), nil, r, task)
+		var out []string
+		for _, a := range tb.added {
+			out = append(out, a.Name+" "+strings.Split(a.SpecID, "+")[1]+" "+a.Zone)
+			if a.ImageID != DefaultImages[gcp] {
+				t.Errorf("%s: a GCP image is global, every region takes it: %q", a.SpecID, a.ImageID)
+			}
+		}
+		return out, taskOf(task)
 	}
-	want := []string{"ai-svc-gcp-01 g2-standard-8 ", "ai-svc-gcp-01-r2 g2-standard-8 us-central1-b"}
-	if g := tries(tb); !slices.Equal(g, want) {
-		t.Fatalf("tries %v, want %v", g, want)
+	if got, task := run(nil); !slices.Equal(got, []string{"ai-svc-gcp-01 us-west4 "}) || task.Status != portal.TaskSucceeded {
+		t.Fatalf("us-west4 is tried first: %v %s", got, task.Error)
 	}
-	if img := tb.added[1].ImageID; img != DefaultImages[gcp] {
-		t.Errorf("same image on the retry: %q", img)
+	got, task := run(map[string]string{
+		"gcp+us-west4+g2-standard-8": tumblebug.FailureRegionCapacity,
+		gcp + "@us-central1-a":       tumblebug.FailureZoneCapacity,
+	})
+	want := []string{"ai-svc-gcp-01 us-west4 ", "ai-svc-gcp-01-r2 us-central1 ", "ai-svc-gcp-01-r3 us-central1 us-central1-b"}
+	if !slices.Equal(got, want) || task.Status != portal.TaskSucceeded {
+		t.Fatalf("tries %v, want %v (%s)", got, want, task.Error)
 	}
 }

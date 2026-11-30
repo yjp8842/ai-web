@@ -311,7 +311,11 @@ export default function DeployPage() {
                       {s.vCPU} vCPU · {s.memoryGiB} GiB · ${s.costPerHour}/h · {s.region}
                     </span>
                     {s.availability !== 'Available' && <Badge kind="tight">{s.availability}</Badge>}
-                    {!!s.fallbacks?.length && <span className="cap">재고 없으면 다른 zone, 그다음 {fallbackChain(s)}</span>}
+                    {!!s.fallbacks?.length && (
+                      <span className="cap">
+                        {s.fallbacks.includes(s.id) ? `시도 순서: ${fallbackChain(s)} (리전마다 다른 zone 먼저)` : `재고 없으면 다른 zone, 그다음 ${fallbackChain(s)}`}
+                      </span>
+                    )}
                   </button>
                 ))}
               </div>

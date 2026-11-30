@@ -55,13 +55,18 @@ export function cspLabel(p: string): string {
 }
 
 /** The fallback specs as short words: the name when only it changes
- * (g6.4xlarge), the region when only it changes (us-west4). */
-export function fallbackChain(s: { region: string; name: string; fallbacks?: string[] }): string {
-  return (s.fallbacks ?? [])
+ * (g6.4xlarge), the region when only it changes (us-west4). The chosen spec,
+ * when the list places it, is marked (선택). */
+export function fallbackChain(s: { id: string; fallbacks?: string[] }): string {
+  const ids = s.fallbacks ?? []
+  const parts = [s.id, ...ids].map((id) => id.split('+'))
+  const sameName = parts.every((p) => p[2] === parts[0][2])
+  const sameRegion = parts.every((p) => p[1] === parts[0][1])
+  return ids
     .map((id) => {
       const [, region = '', name = id] = id.split('+')
-      if (region === s.region) return name
-      return name === s.name ? region : `${name} (${region})`
+      const word = sameName ? region : sameRegion ? name : `${name} (${region})`
+      return id === s.id ? `${word} (선택)` : word
     })
     .join(' → ')
 }

@@ -15,20 +15,32 @@ import (
 	"ai-web/internal/upstream"
 )
 
-// DefaultFallbacks are the specs tried, in order, when the chosen one is out
-// of stock in every zone of its region. AWS stays in us-east-1: the same L4
-// (g6.4xlarge, g6.xlarge), then A10G (g5.2xlarge). GCP keeps g2-standard-8
-// and moves region (us-west4, us-east1, us-west1, northamerica-northeast2;
-// us-central1 is the chosen spec itself). Every one has 24 GB of GPU memory,
-// so the model fit judged for the chosen spec still holds.
+// DefaultFallbacks follow the VM creation of ETRI's CLI: out of stock, the
+// other zones of the region, then these specs in order. AWS tries the
+// chosen g6.2xlarge first, then the same L4 (g6.4xlarge, g6.xlarge), then
+// A10G (g5.2xlarge), all in us-east-1. GCP keeps g2-standard-8 and goes by
+// region in the CLI's order, us-west4 first: a list that names the chosen
+// spec itself puts it at that place instead of first. Every one has 24 GB of
+// GPU memory, so the model fit judged for the chosen spec still holds.
 var DefaultFallbacks = map[string][]string{
 	"aws+us-east-1+g6.2xlarge": {
 		"aws+us-east-1+g6.4xlarge", "aws+us-east-1+g6.xlarge", "aws+us-east-1+g5.2xlarge",
 	},
 	"gcp+us-central1+g2-standard-8": {
-		"gcp+us-west4+g2-standard-8", "gcp+us-east1+g2-standard-8",
+		"gcp+us-west4+g2-standard-8", "gcp+us-central1+g2-standard-8", "gcp+us-east1+g2-standard-8",
 		"gcp+us-west1+g2-standard-8", "gcp+northamerica-northeast2+g2-standard-8",
 	},
+}
+
+// candidates is the order a creation tries the specs in: the chosen spec
+// first, then its fallbacks, unless the fallback list names the chosen spec,
+// which then takes that place.
+func (e *Executor) candidates(chosen string) []string {
+	list := e.Fallbacks[chosen]
+	if slices.Contains(list, chosen) {
+		return list
+	}
+	return append([]string{chosen}, list...)
 }
 
 // MaxVMAttempts bounds the node groups one service creation may try.
@@ -36,7 +48,7 @@ const MaxVMAttempts = 10
 
 // LoadFallbacks returns DefaultFallbacks with the entries of an optional JSON
 // file {specId: [fallbackSpecId, ...]}; an empty list removes the spec's
-// fallbacks.
+// fallbacks, and naming the spec itself in its list sets where it is tried.
 func LoadFallbacks(path string) (map[string][]string, error) {
 	out := maps.Clone(DefaultFallbacks)
 	if path == "" {
@@ -119,10 +131,11 @@ type vmTry struct {
 	suggested []string // zones the CSP offered instead (AWS only)
 }
 
-// createVM creates the service's node. It tries the chosen spec first,
-// letting CB-Tumblebug pick a zone that offers it. Out of stock in that zone,
-// it tries the region's other zones; out of stock in the whole region, it
-// moves to the spec's fallbacks, each tried the same way.
+// createVM creates the service's node. It tries the specs in candidates
+// order (the chosen one first unless its fallback list places it), letting
+// CB-Tumblebug pick a zone that offers each. Out of stock in that zone, it
+// tries the region's other zones; out of stock in the whole region, it moves
+// to the next spec, tried the same way.
 //
 // Only a stock-out moves on from the chosen spec: a quota, a permission or a
 // wrong request stops the task, since a different spec would hide it. A
@@ -142,12 +155,11 @@ func (e *Executor) createVM(ctx context.Context, r portal.CreateRequest, t *port
 		t.Fail(portal.LayerVM, msg)
 		return tumblebug.Node{}, false
 	}
-	specs := append([]string{r.SpecID}, e.Fallbacks[r.SpecID]...)
 	var misses []string
 	n := 0
 	used := map[string]bool{} // node group names this creation has sent
-	for i, spec := range specs {
-		fallback := i > 0
+	for _, spec := range e.candidates(r.SpecID) {
+		fallback := spec != r.SpecID
 		image := e.imageFor(r.SpecID, spec)
 		if image == "" {
 			if !fallback {
