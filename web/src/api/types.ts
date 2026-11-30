@@ -181,6 +181,8 @@ export interface Step {
 export interface Task {
   id: string
   serviceId: string
+  /** The name the portal shows for the service (the entered name for portal-made ones). */
+  serviceName?: string
   kind: string
   status: 'running' | 'succeeded' | 'failed'
   steps: Step[]

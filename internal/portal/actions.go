@@ -183,7 +183,7 @@ func (p *Portal) CreateService(ctx context.Context, r CreateRequest, idemKey str
 	if err := p.Validate(ctx, &r); err != nil {
 		return Task{}, err
 	}
-	t := p.Tasks.New(ServiceID(r.Name, r.Name), "create", CreateSteps(r))
+	t := p.Tasks.New(ServiceID(r.Name, r.Name), "create", CreateSteps(r)).Named(r.Name)
 	p.Tasks.Remember(idemKey, t.ID)
 	snap := t.copy() // before the executor starts writing to the task
 	go p.Exec.CreateService(context.WithoutCancel(ctx), p, r, t)
@@ -240,7 +240,7 @@ func (p *Portal) DeleteService(ctx context.Context, id string) (Task, error) {
 			return Task{}, ErrNotSupported
 		}
 	}
-	t := p.Tasks.New(svc.ID, "delete", steps)
+	t := p.Tasks.New(svc.ID, "delete", steps).Named(svc.Name)
 	snap := t.copy() // before the executor starts writing to the task
 	go p.Exec.DeleteService(context.WithoutCancel(ctx), p, svc, t)
 	return snap, nil
@@ -276,7 +276,7 @@ func (p *Portal) LayerAction(ctx context.Context, id, layer, action string) (Tas
 			return Task{}, err
 		}
 	}
-	t := p.Tasks.New(svc.ID, layer+"-"+action, steps)
+	t := p.Tasks.New(svc.ID, layer+"-"+action, steps).Named(svc.Name)
 	snap := t.copy() // before the executor starts writing to the task
 	go p.Exec.LayerAction(context.WithoutCancel(ctx), p, svc, layer, action, t)
 	return snap, nil

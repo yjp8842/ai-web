@@ -153,6 +153,9 @@ func TestCreateServiceMock(t *testing.T) {
 	if final.Status != portal.TaskSucceeded {
 		t.Fatalf("task %s: %+v", final.Status, final)
 	}
+	if task.ServiceName != "svc-test" || final.ServiceName != "svc-test" {
+		t.Errorf("a task shows the entered name before and after the node exists: %q, %q", task.ServiceName, final.ServiceName)
+	}
 	var keys []string
 	for _, st := range final.Steps {
 		keys = append(keys, st.Key)
@@ -215,6 +218,9 @@ func TestLayerRules(t *testing.T) {
 	}
 	if len(task.Steps) != 2 || task.Steps[0].Key != portal.LayerApp || task.Steps[1].Key != portal.LayerInference {
 		t.Fatalf("stopping inference must stop the app first: %+v", task.Steps)
+	}
+	if task.ServiceName != "aws-2" {
+		t.Errorf("a layer task shows the service name, got %q", task.ServiceName)
 	}
 	waitTask(t, p, task.ID)
 	svc, _ := p.Service(ctx, id)

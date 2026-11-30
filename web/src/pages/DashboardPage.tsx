@@ -7,7 +7,7 @@ import CspChip from '../components/CspChip'
 import Notice from '../components/Notice'
 import { isFakeService, src } from '../components/Source'
 import { api, errorText } from '../api/client'
-import { STATUS_LABEL, cspLabel, fmtCreated, overallBadge, statusBadge } from '../api/labels'
+import { STATUS_LABEL, cspLabel, fmtClock, fmtCreated, overallBadge, parseTime, statusBadge, taskLabel, taskService } from '../api/labels'
 import type { Connection, Instance, Service } from '../api/types'
 import { usePoll } from '../api/usePoll'
 
@@ -346,9 +346,9 @@ function RecentTasks() {
       </div>
       {tasks.map((t) => (
         <div key={t.id} className="ev">
-          <span className="mono cap">{t.createdAt.slice(11, 16)}</span>
+          <span className="mono cap">{fmtClock(parseTime(t.createdAt))}</span>
           <span>
-            <b className="mono">{t.serviceId.split('~')[1] ?? t.serviceId}</b> · {t.kind} ·{' '}
+            <b className="mono">{taskService(t)}</b> · {taskLabel(t.kind)} ·{' '}
             {t.status === 'running' ? '진행 중' : t.status === 'succeeded' ? '완료' : `실패: ${t.error ?? ''}`}
           </span>
         </div>

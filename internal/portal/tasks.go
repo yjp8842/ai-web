@@ -45,8 +45,12 @@ type Step struct {
 }
 
 type Task struct {
-	ID          string `json:"id"`
-	ServiceID   string `json:"serviceId"`
+	ID        string `json:"id"`
+	ServiceID string `json:"serviceId"`
+	// ServiceName is the service's name as the portal shows it (the name
+	// entered at creation), so a task reads the same before and after the
+	// node, and with it the service ID, exists.
+	ServiceName string `json:"serviceName,omitempty"`
 	Kind        string `json:"kind"`
 	Status      string `json:"status"`
 	Steps       []Step `json:"steps"`
@@ -270,6 +274,13 @@ func (t *Task) StepsSnapshot() []Step {
 	t.store.mu.RLock()
 	defer t.store.mu.RUnlock()
 	return append([]Step(nil), t.Steps...)
+}
+
+// Named sets the service name the task shows. Call it before the task is
+// handed to an executor.
+func (t *Task) Named(name string) *Task {
+	t.Update(func(t *Task) { t.ServiceName = name })
+	return t
 }
 
 func (t *Task) SetService(id string) {

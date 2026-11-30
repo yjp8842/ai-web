@@ -70,6 +70,16 @@ export function taskLabel(kind: string): string {
   return LAYER_LABEL[layer] && ACTION_LABEL[action] ? `${LAYER_LABEL[layer]} ${ACTION_LABEL[action]}` : kind
 }
 
+/** HH:mm in the viewer's time zone. */
+export function fmtClock(ms?: number): string {
+  return ms === undefined ? '—' : new Date(ms).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false })
+}
+
+/** The service a task worked on, by the name the portal shows. */
+export function taskService(t: { serviceId: string; serviceName?: string }): string {
+  return t.serviceName || (t.serviceId.split('~')[1] ?? t.serviceId)
+}
+
 /** Milliseconds of an RFC 3339 time, or of a Tumblebug createdTime, which has no zone and is UTC. */
 export function parseTime(t?: string): number | undefined {
   if (!t) return undefined
