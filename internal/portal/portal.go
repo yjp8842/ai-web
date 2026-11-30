@@ -35,6 +35,9 @@ type Portal struct {
 	Fit  FitRule
 	Exec Executor
 	Mode string
+	// SpecIDs are the specs the executor can create (those with an image),
+	// offered even when the namespace has no node of that spec yet.
+	SpecIDs []string
 
 	Tasks *TaskStore
 
@@ -515,21 +518,27 @@ func (p *Portal) Connections(ctx context.Context, provider string) ([]Connection
 
 // Specs lists the GPU specs the portal can offer. The first phase does not
 // call recommendSpec; it offers the specs of the nodes already in the
-// namespace, which are known to work.
+// namespace, which are known to work, and the specs with an image (SpecIDs),
+// so deleting the existing nodes does not empty the list.
 func (p *Portal) Specs(ctx context.Context) ([]SpecInfo, error) {
 	nodes, err := p.TB.Nodes(ctx, p.NS)
 	if err != nil {
 		return nil, err
 	}
+	ids := make([]string, 0, len(nodes)+len(p.SpecIDs))
+	for _, n := range nodes {
+		ids = append(ids, n.SpecID)
+	}
+	ids = append(ids, p.SpecIDs...)
 	seen := map[string]bool{}
 	var out []SpecInfo
 	var lastErr error
-	for _, n := range nodes {
-		if n.SpecID == "" || seen[n.SpecID] {
+	for _, id := range ids {
+		if id == "" || seen[id] {
 			continue
 		}
-		seen[n.SpecID] = true
-		s, err := p.specInfo(ctx, n.SpecID)
+		seen[id] = true
+		s, err := p.specInfo(ctx, id)
 		if err != nil {
 			lastErr = err
 			continue

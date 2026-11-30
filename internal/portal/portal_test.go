@@ -379,3 +379,48 @@ func TestDeleteOnlyPortalVMs(t *testing.T) {
 		t.Errorf("the deleted service should be gone, got %v", err)
 	}
 }
+
+// noNodes is a namespace whose nodes were all deleted.
+type noNodes struct{ tumblebug.Reader }
+
+func (noNodes) Nodes(context.Context, string) ([]tumblebug.Node, error) { return nil, nil }
+
+func TestSpecsWithoutNodes(t *testing.T) {
+	w, err := mock.Load(fixtures.FS(), "gpu-vm")
+	if err != nil {
+		t.Fatal(err)
+	}
+	fit := portal.FitRule{VLLMMarginGiB: 4, OllamaMarginGiB: 1.5}
+	p := portal.New(noNodes{w.TB()}, w.AI(), "gpu-vm", fit, &mockexec.Executor{W: w, Speed: 0.001}, "mock")
+	ctx := context.Background()
+	if got, err := p.Specs(ctx); err != nil || len(got) != 0 {
+		t.Fatalf("no nodes, no SpecIDs: want none, got %d (%v)", len(got), err)
+	}
+	p.SpecIDs = []string{"gcp+us-central1+g2-standard-8"}
+	got, err := p.Specs(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 1 || got[0].ID != "gcp+us-central1+g2-standard-8" || got[0].GPU == nil {
+		t.Fatalf("want the spec with an image, got %+v", got)
+	}
+}
+
+func TestSpecsNoDuplicates(t *testing.T) {
+	p, _ := newPortal(t)
+	ctx := context.Background()
+	before, err := p.Specs(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, s := range before {
+		p.SpecIDs = append(p.SpecIDs, s.ID)
+	}
+	after, err := p.Specs(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(after) != len(before) {
+		t.Errorf("a spec of a node and of an image twice: %d, want %d", len(after), len(before))
+	}
+}

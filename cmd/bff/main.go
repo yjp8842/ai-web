@@ -8,9 +8,11 @@ import (
 	"errors"
 	"io/fs"
 	"log/slog"
+	"maps"
 	"net/http"
 	"os"
 	"os/signal"
+	"slices"
 	"syscall"
 	"time"
 
@@ -69,6 +71,7 @@ func main() {
 		}
 		exec := &liveexec.Executor{TB: c, AI: c, NS: cfg.Namespace, InfraID: cfg.InfraID, Images: images, RootDiskGiB: cfg.RootDiskGiB}
 		p = portal.New(c, c, cfg.Namespace, fit, exec, string(cfg.Mode))
+		p.SpecIDs = slices.Sorted(maps.Keys(images))
 		log.Info("using AI-API", "url", cfg.AIAPIURL, "infra", cfg.InfraID, "images", len(images))
 	}
 

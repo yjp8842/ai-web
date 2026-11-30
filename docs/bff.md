@@ -51,7 +51,7 @@ make run                                   # BFF, api 모드, :8080
 | --- | --- |
 | GET `/api/v1/status` | BFF 모드, AI-API 모드 · 쓰기 허용(`aiApi`), 네임스페이스, AI-App(dry-run · Semaphore) · Tumblebug 연결 상태 |
 | GET `/api/v1/connections?provider=` | verified CSP 연결 |
-| GET `/api/v1/catalog/specs` | GPU 스펙 (1차: 네임스페이스의 기존 노드 스펙) |
+| GET `/api/v1/catalog/specs` | GPU 스펙 (1차: 네임스페이스의 기존 노드 스펙과 이미지가 설정된 스펙. 기존 노드를 지워도 목록이 비지 않음) |
 | GET `/api/v1/catalog/runtimes`, `/catalog/apps` | AI-App 카탈로그. 응용에는 쓸 수 있는 런타임(`runtimes`, 없으면 모두)이 붙음 |
 | GET `/api/v1/catalog/models?q=&specId=&verified=&deployable=&limit=&offset=` | 모델 + `specId`를 주면 아티팩트별 VRAM 적합도 |
 | GET `/api/v1/services`, `/services/{id}` | 서비스 = 노드 1개 (`{infraId}~{nodeId}`), 3계층 상태 |
